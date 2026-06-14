@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Wishlist — Aum Zone</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&family=Manrope:wght@300;400;500;600;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-surface-variant":"#534439","surface":"#faf9f6","primary-fixed":"#ffdcc5","surface-container-highest":"#e3e2e0","secondary":"#006b58","primary-container":"#ff9d50","outline-variant":"#d8c2b5","primary":"#944a00","tertiary-container":"#d6b139","on-surface":"#1a1c1a","tertiary":"#735c00","surface-container":"#efeeeb","outline":"#867468","surface-container-high":"#e9e8e5","on-secondary":"#ffffff","surface-dim":"#dbdad7","surface-container-lowest":"#ffffff","on-primary":"#ffffff","background":"#faf9f6","surface-container-low":"#f4f3f1","inverse-surface":"#2f312f","secondary-container":"#8cf6d8"},fontFamily:{notoSerif:["Noto Serif","serif"],manrope:["Manrope","sans-serif"]}}}}
+</script>
+<style>
+.material-symbols-outlined{font-variation-settings:"FILL" 0,"wght" 300,"GRAD" 0,"opsz" 24}
+.filled{font-variation-settings:"FILL" 1,"wght" 400,"GRAD" 0,"opsz" 24}
+</style>
+</head>
+<body class="bg-surface text-on-surface font-manrope">
+
+<!-- Nav -->
+<header class="fixed top-0 left-0 w-full z-50 bg-[#faf9f6]/80 backdrop-blur-xl shadow-[0_4px_20px_rgba(148,74,0,0.05)]">
+  <div class="max-w-screen-2xl mx-auto px-8 flex items-center justify-between py-4">
+    <div class="flex gap-6 items-center">
+      <a href="shop.html" class="flex items-center gap-2 text-sm text-on-surface-variant hover:text-primary transition-colors">
+        <span class="material-symbols-outlined text-sm">arrow_back</span> Shop
+      </a>
+    </div>
+    <a href="index.html" class="flex flex-col items-center gap-1">
+      <img alt="Aum Zone" class="h-12 w-auto" src="assets/logo.svg"/>
+      <span class="text-[10px] uppercase tracking-[0.4em] text-primary font-notoSerif font-semibold">Aum Zone</span>
+    </a>
+    <div class="flex gap-4 items-center">
+      <a href="account.html" class="material-symbols-outlined text-primary hover:opacity-80">person</a>
+      <a href="cart.html" data-cart-icon class="relative text-primary hover:opacity-80">
+        <span class="material-symbols-outlined">shopping_bag</span>
+        <span class="cart-badge hidden absolute -top-1 -right-1 bg-primary text-white text-[9px] font-bold rounded-full w-4 h-4 flex items-center justify-center">0</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="pt-28 pb-24 max-w-screen-2xl mx-auto px-8">
+  <div class="flex justify-between items-end mb-10">
+    <div>
+      <p class="text-primary text-xs uppercase tracking-widest font-bold mb-2">Saved For Later</p>
+      <h1 class="text-4xl font-notoSerif font-bold italic">My Wishlist</h1>
+    </div>
+    <div class="flex gap-3">
+      <button id="addAllBtn" class="flex items-center gap-2 border border-outline-variant rounded-full px-5 py-2.5 text-sm font-semibold hover:border-primary hover:text-primary transition-all">
+        <span class="material-symbols-outlined text-sm">shopping_bag</span> Move All to Bag
+      </button>
+      <button id="clearWishBtn" class="text-sm text-on-surface-variant hover:text-primary transition-colors">Clear All</button>
+    </div>
+  </div>
+
+  <!-- Empty state -->
+  <div id="emptyWish" class="hidden text-center py-32">
+    <span class="material-symbols-outlined text-7xl text-outline-variant mb-6 block">favorite</span>
+    <h2 class="text-2xl font-notoSerif text-on-surface-variant mb-4">Your wishlist is empty</h2>
+    <p class="text-sm text-on-surface-variant mb-8">Save your favourite sacred items here to come back to them later.</p>
+    <a href="shop.html" class="inline-flex items-center gap-2 bg-primary text-white px-8 py-4 rounded-full font-semibold hover:bg-primary/80 transition-colors">
+      <span class="material-symbols-outlined text-sm">explore</span> Discover Products
+    </a>
+  </div>
+
+  <!-- Grid -->
+  <div id="wishGrid" class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+
+  <!-- Recommendations -->
+  <div id="recommendSection" class="mt-24">
+    <div class="flex justify-between items-end mb-8">
+      <h2 class="text-2xl font-notoSerif italic font-semibold">You May Also Love</h2>
+      <a href="shop.html" class="text-primary text-sm font-bold flex items-center gap-1 hover:gap-2 transition-all">Browse All <span class="material-symbols-outlined text-sm">east</span></a>
+    </div>
+    <div id="recoGrid" class="grid grid-cols-2 md:grid-cols-4 gap-6"></div>
+  </div>
+</main>
+
+<!-- Toast -->
+<div id="toast" class="fixed bottom-8 left-1/2 -translate-x-1/2 z-50 bg-on-surface text-surface text-sm font-medium px-6 py-3 rounded-full shadow-2xl opacity-0 translate-y-4 transition-all duration-300 pointer-events-none">Done</div>
+
+<footer class="bg-[#f4f3f1] border-t border-[#d8c2b5]/15 py-8 px-12">
+  <p class="text-center font-manrope text-xs uppercase tracking-widest opacity-50">© 2024 Aum Zone. Handcrafted for the Soul.</p>
+</footer>
+
+<script src="assets/store.js"></script>
+<script>
+function stars(n) {
+  return Array.from({length:5}, (_,i) => `<span class="${i < Math.floor(n) ? "text-yellow-500" : "text-outline-variant"}">★</span>`).join("");
+}
+
+function render() {
+  const ids = Wishlist.get();
+  const isEmpty = ids.length === 0;
+  document.getElementById("emptyWish").classList.toggle("hidden", !isEmpty);
+  document.getElementById("wishGrid").classList.toggle("hidden", isEmpty);
+  document.getElementById("recommendSection").classList.toggle("hidden", isEmpty);
+
+  if (!isEmpty) {
+    const products = ids.map(id => getProduct(id)).filter(Boolean);
+    document.getElementById("wishGrid").innerHTML = products.map(p => `
+    <div class="bg-surface-container-low rounded-[1.5rem] overflow-hidden group flex flex-col hover:shadow-xl transition-all duration-500" data-id="${p.id}">
+      <div class="relative aspect-square overflow-hidden">
+        <a href="product.html?id=${p.id}">
+          <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"/>
+        </a>
+        ${p.badge ? `<span class="absolute top-3 left-3 bg-primary text-white text-[9px] uppercase tracking-wider font-bold px-2 py-0.5 rounded-full">${p.badge}</span>` : ""}
+        <button onclick="removeFromWish(${p.id})" class="absolute top-3 right-3 w-8 h-8 bg-white/90 rounded-full flex items-center justify-center shadow hover:scale-110 transition-transform">
+          <span class="material-symbols-outlined filled text-primary text-[18px]">favorite</span>
+        </button>
+      </div>
+      <div class="p-4 flex flex-col flex-1">
+        <p class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold mb-1">${p.category}</p>
+        <a href="product.html?id=${p.id}" class="font-semibold hover:text-primary transition-colors leading-snug mb-2 flex-1">${p.name}</a>
+        <div class="flex items-center gap-1 mb-3 text-sm">${stars(p.rating)}<span class="text-xs text-on-surface-variant ml-1">(${p.reviews})</span></div>
+        <div class="flex items-center justify-between mt-auto gap-2">
+          <span class="font-notoSerif font-bold text-primary">$${p.price}</span>
+          <button onclick="moveToCart(${p.id})" class="flex-1 bg-primary text-white text-xs font-bold py-2.5 rounded-full hover:bg-primary/80 transition-colors">Add to Bag</button>
+        </div>
+      </div>
+    </div>`).join("");
+
+    // Recommendations: products not in wishlist
+    const recoIds = PRODUCTS.filter(p => !ids.includes(p.id) && p.featured).slice(0,4);
+    document.getElementById("recoGrid").innerHTML = recoIds.map(p => `
+    <a href="product.html?id=${p.id}" class="bg-surface-container-low rounded-[1.5rem] overflow-hidden group flex flex-col hover:shadow-xl transition-all duration-500">
+      <div class="aspect-square overflow-hidden"><img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"/></div>
+      <div class="p-4">
+        <p class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold mb-1">${p.category}</p>
+        <p class="font-semibold text-sm leading-snug group-hover:text-primary transition-colors mb-2">${p.name}</p>
+        <p class="font-notoSerif text-primary font-bold">$${p.price}</p>
+      </div>
+    </a>`).join("");
+  }
+}
+
+function removeFromWish(id) {
+  Wishlist.toggle(id); render(); showToast("Removed from wishlist");
+}
+function moveToCart(id) {
+  Cart.add(id); Wishlist.toggle(id); render(); showToast("Moved to bag");
+}
+function showToast(msg) {
+  const t = document.getElementById("toast"); t.textContent = msg;
+  t.classList.remove("opacity-0","translate-y-4"); t.classList.add("opacity-100","translate-y-0");
+  setTimeout(() => { t.classList.add("opacity-0","translate-y-4"); t.classList.remove("opacity-100","translate-y-0"); }, 2000);
+}
+
+document.getElementById("addAllBtn").addEventListener("click", () => {
+  Wishlist.get().forEach(id => Cart.add(id));
+  localStorage.removeItem("az_wish"); Wishlist.updateBadge();
+  render(); showToast("All items moved to bag");
+});
+document.getElementById("clearWishBtn").addEventListener("click", () => {
+  localStorage.removeItem("az_wish"); Wishlist.updateBadge(); render(); showToast("Wishlist cleared");
+});
+
+render();
+</script>
+</body>
+</html>

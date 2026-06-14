@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Aum Zone | Sacred Digital Sanctuary</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&amp;family=Manrope:wght@300;400;500;600;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "secondary-fixed-dim": "#6fd9bd",
+                "secondary-fixed": "#8cf6d8",
+                "on-error": "#ffffff",
+                "error": "#ba1a1a",
+                "on-surface-variant": "#534439",
+                "surface": "#faf9f6",
+                "primary-fixed": "#ffdcc5",
+                "on-secondary-fixed": "#002019",
+                "surface-container-highest": "#e3e2e0",
+                "on-secondary-fixed-variant": "#005141",
+                "on-error-container": "#93000a",
+                "secondary": "#006b58",
+                "primary-container": "#ff9d50",
+                "outline-variant": "#d8c2b5",
+                "primary": "#944a00",
+                "on-tertiary-fixed-variant": "#574500",
+                "on-primary-fixed-variant": "#713700",
+                "tertiary-fixed-dim": "#e9c349",
+                "tertiary-container": "#d6b139",
+                "on-surface": "#1a1c1a",
+                "tertiary": "#735c00",
+                "surface-container": "#efeeeb",
+                "on-tertiary": "#ffffff",
+                "outline": "#867468",
+                "on-background": "#1a1c1a",
+                "surface-container-high": "#e9e8e5",
+                "surface-bright": "#faf9f6",
+                "on-secondary": "#ffffff",
+                "surface-dim": "#dbdad7",
+                "inverse-on-surface": "#f2f1ee",
+                "error-container": "#ffdad6",
+                "inverse-primary": "#ffb783",
+                "tertiary-fixed": "#ffe088",
+                "on-secondary-container": "#00725d",
+                "surface-container-lowest": "#ffffff",
+                "on-primary": "#ffffff",
+                "background": "#faf9f6",
+                "on-tertiary-fixed": "#241a00",
+                "primary-fixed-dim": "#ffb783",
+                "on-tertiary-container": "#574400",
+                "surface-tint": "#944a00",
+                "surface-variant": "#e3e2e0",
+                "surface-container-low": "#f4f3f1",
+                "inverse-surface": "#2f312f",
+                "on-primary-fixed": "#301400",
+                "secondary-container": "#8cf6d8",
+                "on-primary-container": "#703700"
+              },
+              fontFamily: {
+                "notoSerif": ["Noto Serif", "serif"],
+                "manrope": ["Manrope", "sans-serif"]
+              },
+              borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+            },
+          },
+        }
+    </script>
+<style>.material-symbols-outlined {
+    font-variation-settings: "FILL" 0, "wght" 300, "GRAD" 0, "opsz" 24
+    }
+.mega-menu {
+    opacity: 0;
+    visibility: hidden;
+    transform: translatey(-10px);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1)
+    }
+.group:hover .mega-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translatey(0)
+    }
+.glass-nav {
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px)
+    }
+.grayscale-hover {
+    filter: grayscale(100%);
+    transition: filter 0.7s cubic-bezier(0.4, 0, 0.2, 1)
+    }
+.group:hover .grayscale-hover {
+    filter: grayscale(0%)
+    }
+.vintage-texture {
+    background-image: url(https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=400&fit=crop&q=60)
+    }</style>
+</head>
+<body class="bg-surface text-on-surface font-manrope selection:bg-primary-container/30">
+<!-- TopNavBar (Shared Component Context) -->
+<header class="fixed top-0 left-0 w-full z-50 bg-[#faf9f6]/80 backdrop-blur-xl shadow-[0_40px_60px_rgba(148,74,0,0.04)]">
+<div class="max-w-screen-2xl mx-auto px-8 flex flex-col items-center py-2">
+<!-- Branding & Primary Actions -->
+<div class="w-full flex justify-between items-center mb-4">
+<div class="flex gap-8 items-center flex-1 justify-start">
+<button class="material-symbols-outlined text-primary hover:opacity-80 transition-all duration-300" data-icon="search">search</button>
+<nav class="hidden md:flex gap-6">
+<a class="text-[#944a00] font-medium border-b-2 border-[#944a00] pb-1 font-manrope text-sm tracking-wide" href="shop.html">Shop</a>
+<a class="text-[#1a1c1a]/70 hover:text-[#944a00] transition-colors font-manrope text-sm tracking-wide" href="shop.html?cat=Collections">Collections</a>
+</nav>
+</div>
+<div class="flex-none text-center">
+<div class="flex flex-col items-center gap-2 py-4">
+<img alt="Aum Zone Logo" class="h-20 w-auto object-contain transition-transform duration-700 hover:scale-105" src="assets/logo.svg"/>
+<h1 class="text-sm uppercase tracking-[0.4em] text-primary font-notoSerif font-semibold">Aum Zone</h1>
+</div>
+</div>
+<div class="flex gap-8 items-center flex-1 justify-end">
+<nav class="hidden md:flex gap-6">
+<a class="text-[#1a1c1a]/70 hover:text-[#944a00] transition-colors font-manrope text-sm tracking-wide" href="#">About</a>
+<a class="text-[#1a1c1a]/70 hover:text-[#944a00] transition-colors font-manrope text-sm tracking-wide" href="journal.html">Journal</a>
+</nav>
+<div class="flex gap-4">
+<a href="account.html" class="material-symbols-outlined text-primary hover:opacity-80 transition-all" data-icon="person">person</a>
+<a href="wishlist.html" class="relative material-symbols-outlined text-primary hover:opacity-80 transition-all" data-icon="favorite">favorite<span class="wish-badge hidden absolute -top-1 -right-1 bg-primary text-white text-[9px] font-bold rounded-full w-4 h-4 flex items-center justify-center">0</span></a>
+<a href="cart.html" class="relative material-symbols-outlined text-primary hover:opacity-80 transition-all" data-cart-icon data-icon="shopping_bag">shopping_bag<span class="cart-badge hidden absolute -top-1 -right-1 bg-primary text-white text-[9px] font-bold rounded-full w-4 h-4 flex items-center justify-center">0</span></a>
+</div>
+</div>
+</div>
+<!-- Category Ribbon (The Expanded Part) -->
+<div class="w-full border-t border-[#d8c2b5]/15 pt-4 overflow-x-auto">
+<ul class="flex justify-center items-center gap-10 whitespace-nowrap min-w-max pb-2">
+<li class="group static">
+<button class="uppercase tracking-widest text-on-surface/60 hover:text-primary transition-colors flex items-center gap-1 text-sm font-bold">
+                            Rudraksha <span class="material-symbols-outlined text-[14px]" data-icon="keyboard_arrow_down">keyboard_arrow_down</span>
+</button>
+<!-- Mega Menu Panel -->
+<div class="mega-menu absolute left-0 right-0 top-full bg-surface-container-lowest shadow-2xl border-t border-outline-variant/10 w-full px-12 py-10 grid grid-cols-12 gap-12">
+<div class="col-span-2 space-y-8 border-r border-outline-variant/20 pr-8">
+<h4 class="font-notoSerif text-lg font-semibold text-primary">Sacred Rudraksha</h4>
+<ul class="space-y-4 text-sm text-on-surface-variant">
+<li class="hover:text-primary cursor-pointer transition-colors flex justify-between items-center group/item">
+<span class="text-base font-bold">Jap Mala Collection</span>
+<span class="material-symbols-outlined text-xs opacity-0 group-hover/item:opacity-100 transition-opacity" data-icon="chevron_right">chevron_right</span>
+</li>
+<li class="hover:text-primary cursor-pointer transition-colors flex justify-between items-center group/item">
+<span class="text-base font-bold">Mukhi Beads (1-21)</span>
+<span class="material-symbols-outlined text-xs opacity-50" data-icon="keyboard_arrow_down">keyboard_arrow_down</span>
+</li>
+<li class="hover:text-primary cursor-pointer transition-colors flex justify-between items-center group/item">
+<span class="text-base font-bold">Collector Grade</span>
+<span class="material-symbols-outlined text-xs opacity-0 group-hover/item:opacity-100 transition-opacity" data-icon="chevron_right">chevron_right</span>
+</li>
+<li class="hover:text-primary cursor-pointer transition-colors flex justify-between items-center group/item">
+<span class="text-base font-bold">Siddha Mala Sets</span>
+<span class="material-symbols-outlined text-xs opacity-50" data-icon="keyboard_arrow_down">keyboard_arrow_down</span>
+</li>
+</ul>
+</div>
+<div class="col-span-10 grid grid-cols-3 gap-12 items-start">
+<div class="group/card space-y-3">
+<div class="aspect-square bg-surface-container-low rounded-xl overflow-hidden w-4/5 mx-auto">
+<img class="w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-700" data-alt="Authentic 5 Mukhi Rudraksha Mala" src="https://images.unsplash.com/photo-1602528495981-13c3b4e6e2e2?w=600&h=600&fit=crop&q=80"/>
+</div>
+<div class="text-center">
+<p class="text-[10px] text-primary uppercase tracking-widest font-bold">Best Seller</p>
+<h5 class="font-semibold text-base font-extrabold">5 Mukhi Nepali Mala</h5>
+<p class="text-sm font-notoSerif">$128.00</p>
+</div>
+</div>
+<div class="group/card space-y-3">
+<div class="aspect-square bg-surface-container-low rounded-xl overflow-hidden w-4/5 mx-auto">
+<img class="w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-700" data-alt="Premium Rudraksha Beads" src="https://images.unsplash.com/photo-1600298882283-dbc81e0c2f48?w=600&h=600&fit=crop&q=80"/>
+</div>
+<div class="text-center">
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest font-bold">Limited Edition</p>
+<h5 class="font-semibold text-base font-extrabold">14 Mukhi Collector Bead</h5>
+<p class="text-sm font-notoSerif">$850.00</p>
+</div>
+</div>
+<div class="group/card space-y-3">
+<div class="aspect-square bg-surface-container-low rounded-xl overflow-hidden w-4/5 mx-auto">
+<img class="w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-700" data-alt="Sacred Prayer Mala" src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=600&h=600&fit=crop&q=80"/>
+</div>
+<div class="text-center">
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest font-bold">Artisan Crafted</p>
+<h5 class="font-semibold text-base font-extrabold">Panchmukhi Bracelet</h5>
+<p class="text-sm font-notoSerif">$45.00</p>
+</div>
+</div>
+</div>
+</div>
+</li>
+<li class="group static">
+<button class="uppercase tracking-widest text-on-surface/60 hover:text-primary transition-colors flex items-center gap-1 text-sm font-bold">
+                            Crystals <span class="material-symbols-outlined text-[14px]" data-icon="keyboard_arrow_down">keyboard_arrow_down</span>
+</button>
+<div class="mega-menu absolute left-0 right-0 top-full bg-surface-container-lowest shadow-2xl border-t border-outline-variant/10 w-full px-12 py-10 grid grid-cols-12 gap-12">
+<div class="col-span-2 space-y-8 border-r border-outline-variant/20 pr-8">
+<h4 class="font-notoSerif text-lg font-semibold text-primary">High-Vibe Crystals</h4>
+<ul class="space-y-4 text-sm text-on-surface-variant">
+<li class="hover:text-primary cursor-pointer transition-colors flex justify-between items-center group/item">
+<span class="text-base font-bold">Clusters &amp; Geodes</span>
+<span class="material-symbols-outlined text-xs opacity-50" data-icon="keyboard_arrow_down">keyboard_arrow_down</span>
+</li>
+<li class="hover:text-primary cursor-pointer transition-colors flex justify-between items-center group/item">
+<span class="text-base font-bold">Chakra Malas</span>
+<span class="material-symbols-outlined text-xs opacity-0 group-hover/item:opacity-100 transition-opacity" data-icon="chevron_right">chevron_right</span>
+</li>
+<li class="hover:text-primary cursor-pointer transition-colors flex justify-between items-center group/item">
+<span class="text-base font-bold">Tumbled Stone Sets</span>
+<span class="material-symbols-outlined text-xs opacity-50" data-icon="keyboard_arrow_down">keyboard_arrow_down</span>
+</li>
+<li class="hover:text-primary cursor-pointer transition-colors flex justify-between items-center group/item">
+<span class="text-base font-bold">Points &amp; Towers</span>
+<span class="material-symbols-outlined text-xs opacity-0 group-hover/item:opacity-100 transition-opacity" data-icon="chevron_right">chevron_right</span>
+</li>
+</ul>
+</div>
+<div class="col-span-10 grid grid-cols-3 gap-12 items-start">
+<div class="group/card space-y-3">
+<div class="aspect-square bg-surface-container-low rounded-xl overflow-hidden w-4/5 mx-auto">
+<img class="w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-700" data-alt="Amethyst Crystal Cluster" src="https://images.unsplash.com/photo-1515621061946-eff1c2a352bd?w=600&h=600&fit=crop&q=80"/>
+</div>
+<div class="text-center">
+<h5 class="font-semibold text-base font-extrabold">Uruguayan Amethyst</h5>
+<p class="text-sm font-notoSerif">$75.00</p>
+</div>
+</div>
+<div class="group/card space-y-3">
+<div class="aspect-square bg-surface-container-low rounded-xl overflow-hidden w-4/5 mx-auto">
+<img class="text-xs w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-700" data-alt="Rose Quartz Heart Stone" src="https://images.unsplash.com/photo-1603791239531-1dda55e194a6?w=600&h=600&fit=crop&q=80"/>
+</div>
+<div class="text-center">
+<h5 class="font-semibold text-base font-extrabold">Madagascar Rose Quartz</h5>
+<p class="text-sm font-notoSerif">$32.00</p>
+</div>
+</div>
+<div class="group/card space-y-3">
+<div class="aspect-square bg-surface-container-low rounded-xl overflow-hidden w-4/5 mx-auto">
+<img class="w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-700" data-alt="Crystal Point Tower" src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=600&h=600&fit=crop&q=80"/>
+</div>
+<div class="text-center">
+<h5 class="font-semibold text-base font-extrabold">Clear Quartz Tower</h5>
+<p class="text-sm font-notoSerif">$58.00</p>
+</div>
+</div>
+</div>
+</div>
+</li>
+<li><a class="uppercase tracking-widest text-on-surface/60 hover:text-primary transition-colors text-sm font-bold" href="#">Daily Pooja</a></li>
+<li><a class="uppercase tracking-widest text-on-surface/60 hover:text-primary transition-colors text-sm font-bold" href="#">Vastu Products</a></li>
+<li><a class="uppercase tracking-widest text-on-surface/60 hover:text-primary transition-colors text-sm font-bold" href="#">Gemstones</a></li>
+<li><a class="uppercase tracking-widest text-on-surface/60 hover:text-primary transition-colors text-sm font-bold" href="#">Spiritual Accessories</a></li>
+</ul>
+</div>
+</div>
+</header>
+<main class="pt-64 pb-24">
+<!-- Hero Section -->
+<section class="max-w-screen-2xl mx-auto px-8 mb-24">
+<div class="relative h-[819px] rounded-[2rem] overflow-hidden flex items-center justify-center text-center">
+<img class="absolute inset-0 w-full h-full object-cover brightness-75" data-alt="Ethereal spiritual morning atmosphere" src="https://images.unsplash.com/photo-1508672019048-805c876b67e2?w=1920&h=900&fit=crop&q=85"/>
+<div class="relative z-10 space-y-6 max-w-3xl px-6">
+<span class="text-surface font-manrope text-sm uppercase tracking-[0.3em] opacity-80">A Digital Sanctuary</span>
+<h2 class="text-surface font-notoSerif text-5xl md:text-7xl leading-tight font-bold tracking-tight">Align Your Energy with Eternal Wisdom</h2>
+<div class="pt-8">
+<button class="bg-gradient-to-br from-primary to-primary-container text-on-primary px-10 py-4 rounded-full font-semibold hover:shadow-lg transition-all transform active:scale-95">Explore Collections</button>
+</div>
+</div>
+</div>
+</section>
+<!-- History Section (The Heritage of Aum Zone) -->
+<section class="max-w-screen-2xl mx-auto px-8 mb-32 relative overflow-hidden rounded-[2rem] py-24 border border-outline-variant/10 bg-white">
+<div class="grid md:grid-cols-2 gap-20 items-center">
+<div class="relative">
+<div class="aspect-[4/5] rounded-2xl overflow-hidden shadow-2xl rotate-[-2deg] hover:rotate-0 transition-transform duration-700">
+<img alt="Himalayan mountain peaks at dawn" class="w-full h-full object-cover filter sepia-[0.3]" src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=900&h=1200&fit=crop&q=85"/>
+</div>
+<div class="absolute -bottom-8 -right-8 w-48 h-48 bg-surface-container rounded-full p-6 shadow-xl flex items-center justify-center text-center border border-outline-variant/20">
+<p class="font-notoSerif italic text-xs text-primary leading-relaxed">Established in the heart of the Himalayas, 1988</p>
+</div>
+</div>
+<div class="space-y-8">
+<div class="space-y-2">
+<p class="text-primary font-manrope text-xs uppercase tracking-widest font-extrabold">Our Legacy</p>
+<h3 class="text-5xl font-notoSerif font-bold italic text-on-surface">The Heritage of Aum Zone</h3>
+</div>
+<div class="space-y-6 text-on-surface-variant leading-relaxed font-notoSerif text-lg">
+<p>Our journey began amidst the mist-covered peaks of the Himalayas, where the whispers of ancient sages still resonate in the mountain air. Aum Zone was founded on a singular commitment: to preserve and share the authentic spiritual tools of the East with seekers around the globe.</p>
+<p>For over three decades, we have partnered directly with master artisans, temple weavers, and hereditary stone-carvers. Each artifact in our sanctuary is more than a product; it is a bridge to the eternal, a catalyst for mindful presence in a modern world.</p>
+<p>Today, our mission remains unchanged — to curate a sacred space where wisdom meets aesthetic, and where your spiritual evolution finds its physical companion.</p>
+</div>
+<div class="pt-4">
+<img alt="Himalayan mountain peaks at dawn" class="h-12 w-auto opacity-40" src="assets/logo.svg"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Featured Products - Bento Grid -->
+<section class="max-w-screen-2xl mx-auto px-8 mb-32">
+<div class="flex justify-between items-end mb-12">
+<div class="space-y-2">
+<p class="text-primary font-manrope text-xs uppercase tracking-widest font-extrabold">Selection</p>
+<h3 class="text-4xl font-notoSerif italic">Sacred Essentials</h3>
+</div>
+<button class="text-primary text-sm font-bold flex items-center gap-2 group">
+                    View All <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform" data-icon="east">east</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+<div class="md:col-span-2 bg-surface-container-low p-8 rounded-[2rem] group cursor-pointer relative overflow-hidden flex flex-col justify-end min-h-[500px]">
+<img alt="Zen spiritual meditation setup" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000" src="https://images.unsplash.com/photo-1588286840104-8957b019727f?w=600&h=600&fit=crop&q=80"/>
+<div class="absolute inset-0 bg-gradient-to-t from-on-surface/60 to-transparent"></div>
+<div class="relative z-10 text-surface">
+<p class="text-xs uppercase tracking-[0.2em] mb-2 opacity-80">Collection</p>
+<h4 class="text-3xl font-notoSerif font-bold mb-4">The Zen Meditation Set</h4>
+<p class="text-lg font-notoSerif opacity-90">$240.00</p>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-[2rem] p-6 group cursor-pointer flex flex-col">
+<div class="aspect-[4/5] rounded-2xl overflow-hidden mb-6">
+<img alt="Pure Brass Deepam Lamp" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=600&h=600&fit=crop&q=80"/>
+</div>
+<h4 class="text-xl font-semibold mb-1 text-on-surface">Authentic Brass Deepam</h4>
+<p class="text-on-surface-variant/70 text-sm mb-4">Hand-casted in Kanchipuram</p>
+<p class="text-primary font-notoSerif font-bold mt-auto">$89.00</p>
+</div>
+<div class="bg-surface-container-low rounded-[2rem] p-6 group cursor-pointer flex flex-col">
+<div class="aspect-[4/5] rounded-2xl overflow-hidden mb-6">
+<img alt="Natural Incense Sticks Pack" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://images.unsplash.com/photo-1544750969-5d35a2e2c59b?w=600&h=600&fit=crop&q=80"/>
+</div>
+<h4 class="text-xl font-semibold mb-1 text-on-surface">Sandalwood Incense</h4>
+<p class="text-on-surface-variant/70 text-sm mb-4">100% Organic Temple Grade</p>
+<p class="text-primary font-notoSerif font-bold mt-auto">$18.00</p>
+</div>
+</div>
+</section>
+<!-- Journal Section -->
+<section class="bg-surface-container-low py-32">
+<div class="max-w-screen-2xl mx-auto px-8">
+<div class="text-center mb-20 space-y-4">
+<p class="text-primary font-manrope text-xs uppercase tracking-widest font-extrabold">Spiritual Wisdom</p>
+<h3 class="text-5xl font-notoSerif font-bold">The Journal of Mindfulness</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+<article class="space-y-6 group cursor-pointer">
+<div class="aspect-[16/10] overflow-hidden rounded-3xl">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 grayscale-hover" data-alt="Meditation by the lake at sunrise" src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=500&fit=crop&q=80"/>
+</div>
+<div class="space-y-3">
+<p class="text-xs text-primary font-bold uppercase tracking-widest">Ritual</p>
+<h4 class="text-2xl font-notoSerif group-hover:text-primary transition-colors text-on-surface">The Art of Morning Sadhana</h4>
+<p class="text-on-surface-variant/80 line-clamp-2">Discover how a structured morning practice can transform your entire day's vibrational state...</p>
+</div>
+</article>
+<article class="space-y-6 group cursor-pointer">
+<div class="aspect-[16/10] overflow-hidden rounded-3xl">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 grayscale-hover" data-alt="Sunlight hitting a crystal point" src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=800&h=500&fit=crop&q=80"/>
+</div>
+<div class="space-y-3">
+<p class="text-xs text-primary font-bold uppercase tracking-widest">Healing</p>
+<h4 class="text-2xl font-notoSerif group-hover:text-primary transition-colors text-on-surface">Crystals for the Modern Home</h4>
+<p class="text-on-surface-variant/80 line-clamp-2">Placing the right elements in your living space to invite harmony and prosperity through Vastu...</p>
+</div>
+</article>
+<article class="space-y-6 group cursor-pointer">
+<div class="aspect-[16/10] overflow-hidden rounded-3xl">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 grayscale-hover" data-alt="Sacred beads in hand" src="https://images.unsplash.com/photo-1528715471579-d1bcf0ba5e83?w=800&h=500&fit=crop&q=80"/>
+</div>
+<div class="space-y-3">
+<p class="text-xs text-primary font-bold uppercase tracking-widest">Philosophy</p>
+<h4 class="text-2xl font-notoSerif group-hover:text-primary transition-colors text-on-surface">Understanding Mukhi Significance</h4>
+<p class="text-on-surface-variant/80 line-clamp-2">A deep dive into the spiritual anatomy of Rudraksha beads and their cosmic connections...</p>
+</div>
+</article>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer (Shared Component Context) -->
+<footer class="bg-[#f4f3f1] dark:bg-[#1a1c1a] border-t border-[#d8c2b5]/15 pt-24 pb-12 px-12">
+<div class="max-w-screen-2xl mx-auto flex flex-col md:flex-row justify-between items-start gap-12 mb-20">
+<div class="max-w-xs space-y-6">
+<h2 class="font-notoSerif font-bold text-2xl text-[#1a1c1a]">Aum Zone</h2>
+<p class="font-manrope text-sm text-on-surface-variant/70 leading-relaxed italic">
+                    "Elevating the earthly experience through sacred artifacts and mindful wisdom."
+                </p>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-12 flex-1 justify-items-end">
+<div class="space-y-4">
+<h5 class="text-xs uppercase tracking-widest font-bold opacity-60">Sanctuary</h5>
+<ul class="space-y-2 text-sm">
+<li><a class="hover:text-primary transition-colors" href="#">Sacred Sourcing</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Our Story</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">The Journal</a></li>
+</ul>
+</div>
+<div class="space-y-4">
+<h5 class="text-xs uppercase tracking-widest font-bold opacity-60">Wisdom</h5>
+<ul class="space-y-2 text-sm">
+<li><a class="hover:text-primary transition-colors" href="#">Privacy Sanctuary</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Shipping Wisdom</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Contact Guide</a></li>
+</ul>
+</div>
+<div class="space-y-4 col-span-2">
+<h5 class="text-xs uppercase tracking-widest font-bold opacity-60">Newsletter</h5>
+<div class="flex border-b-2 border-outline-variant/30 focus-within:border-primary transition-colors py-2">
+<input class="bg-transparent border-none focus:ring-0 text-sm w-full font-manrope" placeholder="Email of the seeker..." type="email"/>
+<button class="material-symbols-outlined text-primary" data-icon="arrow_forward">arrow_forward</button>
+</div>
+</div>
+</div>
+</div>
+<div class="max-w-screen-2xl mx-auto text-center md:text-left flex flex-col md:flex-row justify-between items-center opacity-60 gap-4">
+<p class="font-manrope text-xs uppercase tracking-widest">© 2024 Aum Zone. Handcrafted for the Soul.</p>
+<div class="flex gap-6">
+<a class="material-symbols-outlined text-xl" data-icon="share" href="#">share</a>
+<a class="material-symbols-outlined text-xl" data-icon="language" href="#">language</a>
+</div>
+</div>
+</footer>
+<script src="assets/store.js"></script>
+</body></html>

@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Shop — Aum Zone</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&family=Manrope:wght@300;400;500;600;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+tailwind.config = {
+  darkMode:"class",
+  theme:{extend:{colors:{"secondary-fixed-dim":"#6fd9bd","secondary-fixed":"#8cf6d8","on-error":"#ffffff","error":"#ba1a1a","on-surface-variant":"#534439","surface":"#faf9f6","primary-fixed":"#ffdcc5","on-secondary-fixed":"#002019","surface-container-highest":"#e3e2e0","on-secondary-fixed-variant":"#005141","on-error-container":"#93000a","secondary":"#006b58","primary-container":"#ff9d50","outline-variant":"#d8c2b5","primary":"#944a00","on-tertiary-fixed-variant":"#574500","on-primary-fixed-variant":"#713700","tertiary-fixed-dim":"#e9c349","tertiary-container":"#d6b139","on-surface":"#1a1c1a","tertiary":"#735c00","surface-container":"#efeeeb","on-tertiary":"#ffffff","outline":"#867468","on-background":"#1a1c1a","surface-container-high":"#e9e8e5","surface-bright":"#faf9f6","on-secondary":"#ffffff","surface-dim":"#dbdad7","inverse-on-surface":"#f2f1ee","error-container":"#ffdad6","inverse-primary":"#ffb783","tertiary-fixed":"#ffe088","on-secondary-container":"#00725d","surface-container-lowest":"#ffffff","on-primary":"#ffffff","background":"#faf9f6","on-tertiary-fixed":"#241a00","primary-fixed-dim":"#ffb783","on-tertiary-container":"#574400","surface-tint":"#944a00","surface-variant":"#e3e2e0","surface-container-low":"#f4f3f1","inverse-surface":"#2f312f","on-primary-fixed":"#301400","secondary-container":"#8cf6d8","on-primary-container":"#703700"},fontFamily:{notoSerif:["Noto Serif","serif"],manrope:["Manrope","sans-serif"]},borderRadius:{DEFAULT:"0.125rem",lg:"0.25rem",xl:"0.5rem",full:"0.75rem"}}}
+}
+</script>
+<style>
+.material-symbols-outlined{font-variation-settings:"FILL" 0,"wght" 300,"GRAD" 0,"opsz" 24}
+.filled{font-variation-settings:"FILL" 1,"wght" 400,"GRAD" 0,"opsz" 24}
+.glass-nav{backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+</style>
+</head>
+<body class="bg-surface text-on-surface font-manrope">
+
+<!-- ── Nav ── -->
+<header class="fixed top-0 left-0 w-full z-50 bg-[#faf9f6]/80 backdrop-blur-xl shadow-[0_4px_30px_rgba(148,74,0,0.06)]">
+  <div class="max-w-screen-2xl mx-auto px-8 flex flex-col items-center py-2">
+    <div class="w-full flex justify-between items-center mb-3">
+      <div class="flex gap-8 items-center flex-1 justify-start">
+        <button id="searchToggle" class="material-symbols-outlined text-primary hover:opacity-80 transition-all duration-300">search</button>
+        <nav class="hidden md:flex gap-6">
+          <a class="text-[#944a00] font-medium border-b-2 border-[#944a00] pb-1 font-manrope text-sm tracking-wide" href="shop.html">Shop</a>
+          <a class="text-[#1a1c1a]/70 hover:text-[#944a00] transition-colors font-manrope text-sm tracking-wide" href="shop.html?cat=Collections">Collections</a>
+        </nav>
+      </div>
+      <div class="flex-none text-center">
+        <a href="index.html" class="flex flex-col items-center gap-1 py-3">
+          <img alt="Aum Zone" class="h-14 w-auto object-contain hover:scale-105 transition-transform duration-700" src="assets/logo.svg"/>
+          <span class="text-xs uppercase tracking-[0.4em] text-primary font-notoSerif font-semibold">Aum Zone</span>
+        </a>
+      </div>
+      <div class="flex gap-8 items-center flex-1 justify-end">
+        <nav class="hidden md:flex gap-6">
+          <a class="text-[#1a1c1a]/70 hover:text-[#944a00] transition-colors font-manrope text-sm tracking-wide" href="#">About</a>
+          <a class="text-[#1a1c1a]/70 hover:text-[#944a00] transition-colors font-manrope text-sm tracking-wide" href="journal.html">Journal</a>
+        </nav>
+        <div class="flex gap-4 items-center">
+          <a href="account.html" class="material-symbols-outlined text-primary hover:opacity-80 transition-all">person</a>
+          <a href="wishlist.html" class="relative text-primary hover:opacity-80 transition-all">
+            <span class="material-symbols-outlined">favorite</span>
+            <span class="wish-badge hidden absolute -top-1 -right-1 bg-primary text-white text-[9px] font-bold rounded-full w-4 h-4 flex items-center justify-center">0</span>
+          </a>
+          <a href="cart.html" data-cart-icon class="relative text-primary hover:opacity-80 transition-all">
+            <span class="material-symbols-outlined">shopping_bag</span>
+            <span class="cart-badge hidden absolute -top-1 -right-1 bg-primary text-white text-[9px] font-bold rounded-full w-4 h-4 flex items-center justify-center">0</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <!-- search bar -->
+    <div id="searchBar" class="hidden w-full pb-3">
+      <input id="searchInput" type="text" placeholder="Search crystals, rudraksha, malas…" class="w-full bg-surface-container-low border border-outline-variant rounded-full px-6 py-3 text-sm focus:outline-none focus:border-primary transition-colors"/>
+    </div>
+    <!-- category ribbon -->
+    <div class="w-full border-t border-[#d8c2b5]/15 pt-3 overflow-x-auto">
+      <ul id="catRibbon" class="flex justify-center items-center gap-8 whitespace-nowrap pb-1 text-sm font-bold uppercase tracking-widest">
+        <li><button data-cat="All" class="cat-btn text-primary border-b-2 border-primary pb-0.5">All</button></li>
+        <li><button data-cat="Rudraksha" class="cat-btn text-on-surface/50 hover:text-primary transition-colors">Rudraksha</button></li>
+        <li><button data-cat="Crystals" class="cat-btn text-on-surface/50 hover:text-primary transition-colors">Crystals</button></li>
+        <li><button data-cat="Natural Crystals" class="cat-btn text-on-surface/50 hover:text-primary transition-colors">Natural</button></li>
+        <li><button data-cat="Crystal Pyramids" class="cat-btn text-on-surface/50 hover:text-primary transition-colors">Pyramids</button></li>
+        <li><button data-cat="Daily Pooja" class="cat-btn text-on-surface/50 hover:text-primary transition-colors">Pooja</button></li>
+        <li><button data-cat="Collections" class="cat-btn text-on-surface/50 hover:text-primary transition-colors">Collections</button></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<main class="pt-52 pb-24 max-w-screen-2xl mx-auto px-8">
+
+  <!-- breadcrumb + heading -->
+  <div class="flex items-center gap-2 text-xs text-on-surface-variant mb-6">
+    <a href="index.html" class="hover:text-primary transition-colors">Home</a>
+    <span class="material-symbols-outlined text-sm">chevron_right</span>
+    <span id="breadCat" class="text-primary font-semibold">All Products</span>
+  </div>
+
+  <div class="flex justify-between items-center mb-8">
+    <div>
+      <h1 id="pageTitle" class="text-4xl font-notoSerif font-bold italic">Sacred Collection</h1>
+      <p id="productCount" class="text-sm text-on-surface-variant mt-1">18 products</p>
+    </div>
+    <div class="flex items-center gap-4">
+      <!-- sort -->
+      <select id="sortSelect" class="text-sm bg-surface-container-low border border-outline-variant rounded-full px-4 py-2 focus:outline-none focus:border-primary transition-colors cursor-pointer">
+        <option value="default">Sort: Featured</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="rating">Top Rated</option>
+      </select>
+      <!-- view toggle -->
+      <div class="flex gap-1 bg-surface-container-low rounded-lg p-1">
+        <button id="gridView" class="p-1.5 rounded bg-primary text-white transition-colors"><span class="material-symbols-outlined text-sm">grid_view</span></button>
+        <button id="listView" class="p-1.5 rounded text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined text-sm">view_list</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="flex gap-10">
+    <!-- ── Sidebar ── -->
+    <aside class="hidden lg:block w-64 flex-shrink-0">
+      <div class="sticky top-52 space-y-8">
+        <!-- Price filter -->
+        <div>
+          <h3 class="text-xs uppercase tracking-widest font-bold mb-4 text-on-surface-variant">Price Range</h3>
+          <div class="space-y-2 text-sm">
+            <label class="flex items-center gap-2 cursor-pointer hover:text-primary transition-colors">
+              <input type="radio" name="price" value="all" checked class="accent-primary"/> All prices
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer hover:text-primary transition-colors">
+              <input type="radio" name="price" value="0-50" class="accent-primary"/> Under ₹4,000
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer hover:text-primary transition-colors">
+              <input type="radio" name="price" value="50-100" class="accent-primary"/> ₹4,000 – ₹8,000
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer hover:text-primary transition-colors">
+              <input type="radio" name="price" value="100-300" class="accent-primary"/> ₹8,000 – ₹24,000
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer hover:text-primary transition-colors">
+              <input type="radio" name="price" value="300-99999" class="accent-primary"/> Above ₹24,000
+            </label>
+          </div>
+        </div>
+        <!-- Rating filter -->
+        <div>
+          <h3 class="text-xs uppercase tracking-widest font-bold mb-4 text-on-surface-variant">Min Rating</h3>
+          <div class="space-y-2 text-sm">
+            <label class="flex items-center gap-2 cursor-pointer hover:text-primary transition-colors">
+              <input type="radio" name="rating" value="0" checked class="accent-primary"/> All
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer hover:text-primary transition-colors">
+              <input type="radio" name="rating" value="4.7" class="accent-primary"/>
+              <span class="text-yellow-500">★★★★★</span> 4.7+
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer hover:text-primary transition-colors">
+              <input type="radio" name="rating" value="4.8" class="accent-primary"/>
+              <span class="text-yellow-500">★★★★★</span> 4.8+
+            </label>
+          </div>
+        </div>
+        <!-- Badge filter -->
+        <div>
+          <h3 class="text-xs uppercase tracking-widest font-bold mb-4 text-on-surface-variant">Highlights</h3>
+          <div class="space-y-2 text-sm">
+            <label class="flex items-center gap-2 cursor-pointer hover:text-primary transition-colors">
+              <input type="checkbox" data-badge="Best Seller" class="badge-filter accent-primary rounded"/> Best Sellers
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer hover:text-primary transition-colors">
+              <input type="checkbox" data-badge="Limited Edition" class="badge-filter accent-primary rounded"/> Limited Edition
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer hover:text-primary transition-colors">
+              <input type="checkbox" data-badge="Healing" class="badge-filter accent-primary rounded"/> Healing
+            </label>
+          </div>
+        </div>
+        <!-- Clear filters -->
+        <button id="clearFilters" class="text-xs text-primary underline hover:no-underline transition-all">Clear all filters</button>
+      </div>
+    </aside>
+
+    <!-- ── Product Grid ── -->
+    <div class="flex-1">
+      <div id="productGrid" class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+      <!-- empty state -->
+      <div id="emptyState" class="hidden text-center py-24">
+        <span class="material-symbols-outlined text-6xl text-outline-variant mb-4">search_off</span>
+        <p class="text-xl font-notoSerif text-on-surface-variant">No products match your filters.</p>
+        <button onclick="resetAll()" class="mt-4 text-primary text-sm underline">Clear filters</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ── Toast ── -->
+<div id="toast" class="fixed bottom-8 left-1/2 -translate-x-1/2 z-50 bg-on-surface text-surface text-sm font-medium px-6 py-3 rounded-full shadow-2xl opacity-0 translate-y-4 transition-all duration-300 pointer-events-none">
+  Added to cart
+</div>
+
+<!-- ── Footer ── -->
+<footer class="bg-[#f4f3f1] border-t border-[#d8c2b5]/15 pt-16 pb-10 px-12">
+  <div class="max-w-screen-2xl mx-auto flex flex-col md:flex-row justify-between items-start gap-12 mb-12">
+    <div class="max-w-xs space-y-4">
+      <h2 class="font-notoSerif font-bold text-2xl text-[#1a1c1a]">Aum Zone</h2>
+      <p class="font-manrope text-sm text-on-surface-variant/70 leading-relaxed italic">"Elevating the earthly experience through sacred artifacts and mindful wisdom."</p>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-10 flex-1 justify-items-end">
+      <div class="space-y-3"><h5 class="text-xs uppercase tracking-widest font-bold opacity-60">Sanctuary</h5>
+        <ul class="space-y-2 text-sm"><li><a class="hover:text-primary transition-colors" href="#">Sacred Sourcing</a></li><li><a class="hover:text-primary transition-colors" href="#">Our Story</a></li><li><a class="hover:text-primary transition-colors" href="journal.html">The Journal</a></li></ul></div>
+      <div class="space-y-3"><h5 class="text-xs uppercase tracking-widest font-bold opacity-60">Wisdom</h5>
+        <ul class="space-y-2 text-sm"><li><a class="hover:text-primary transition-colors" href="#">Privacy</a></li><li><a class="hover:text-primary transition-colors" href="#">Shipping</a></li><li><a class="hover:text-primary transition-colors" href="#">Contact</a></li></ul></div>
+      <div class="space-y-3 col-span-2"><h5 class="text-xs uppercase tracking-widest font-bold opacity-60">Newsletter</h5>
+        <div class="flex border-b-2 border-outline-variant/30 focus-within:border-primary transition-colors py-2">
+          <input class="bg-transparent border-none focus:ring-0 text-sm w-full font-manrope" placeholder="Email of the seeker…" type="email"/>
+          <button class="material-symbols-outlined text-primary">arrow_forward</button></div></div>
+    </div>
+  </div>
+  <p class="text-center font-manrope text-xs uppercase tracking-widest opacity-50">© 2024 Aum Zone. Handcrafted for the Soul.</p>
+</footer>
+
+<script src="assets/store.js"></script>
+<script>
+let currentCat = "All";
+let currentSort = "default";
+let priceRange = "all";
+let minRating = 0;
+let activeBadges = [];
+let searchQuery = "";
+let isGridView = true;
+
+function stars(n) {
+  return Array.from({length:5}, (_,i) => `<span class="${i < Math.floor(n) ? "text-yellow-500" : "text-outline-variant"}">★</span>`).join("");
+}
+
+function renderProducts() {
+  let list = getByCategory(currentCat);
+
+  // search
+  if (searchQuery) {
+    const q = searchQuery.toLowerCase();
+    list = list.filter(p => p.name.toLowerCase().includes(q) || p.tags.some(t => t.includes(q)));
+  }
+  // price
+  if (priceRange !== "all") {
+    const [lo, hi] = priceRange.split("-").map(Number);
+    list = list.filter(p => p.price >= lo && p.price <= hi);
+  }
+  // rating
+  if (minRating > 0) list = list.filter(p => p.rating >= minRating);
+  // badge
+  if (activeBadges.length) list = list.filter(p => p.badge && activeBadges.includes(p.badge));
+  // sort
+  if (currentSort === "price-asc") list = [...list].sort((a,b) => a.price - b.price);
+  else if (currentSort === "price-desc") list = [...list].sort((a,b) => b.price - a.price);
+  else if (currentSort === "rating") list = [...list].sort((a,b) => b.rating - a.rating);
+
+  document.getElementById("productCount").textContent = `${list.length} product${list.length !== 1 ? "s" : ""}`;
+  document.getElementById("emptyState").classList.toggle("hidden", list.length > 0);
+  document.getElementById("productGrid").classList.toggle("hidden", list.length === 0);
+
+  const grid = document.getElementById("productGrid");
+  if (isGridView) {
+    grid.className = "grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-6";
+  } else {
+    grid.className = "grid grid-cols-1 gap-4";
+  }
+
+  grid.innerHTML = list.map(p => isGridView ? cardGrid(p) : cardList(p)).join("");
+}
+
+function cardGrid(p) {
+  const wishlisted = Wishlist.has(p.id);
+  const sale = p.originalPrice ? `<span class="line-through text-on-surface-variant/50 text-xs">$${p.originalPrice}</span>` : "";
+  const badge = p.badge ? `<span class="absolute top-3 left-3 bg-primary text-white text-[9px] uppercase tracking-wider font-bold px-2 py-0.5 rounded-full">${p.badge}</span>` : "";
+  return `
+  <div class="bg-surface-container-low rounded-[1.5rem] overflow-hidden group cursor-pointer flex flex-col hover:shadow-xl transition-all duration-500">
+    <div class="relative aspect-square overflow-hidden">
+      <a href="product.html?id=${p.id}">
+        <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"/>
+      </a>
+      ${badge}
+      <button onclick="toggleWish(event, ${p.id}, this)" class="absolute top-3 right-3 w-8 h-8 bg-white/80 backdrop-blur rounded-full flex items-center justify-center shadow transition-all hover:scale-110">
+        <span class="material-symbols-outlined text-[18px] ${wishlisted ? "filled text-primary" : "text-outline"}">${wishlisted ? "favorite" : "favorite"}</span>
+      </button>
+    </div>
+    <div class="p-4 flex flex-col flex-1">
+      <p class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold mb-1">${p.category}</p>
+      <a href="product.html?id=${p.id}" class="font-semibold text-on-surface hover:text-primary transition-colors leading-snug mb-2 flex-1">${p.name}</a>
+      <p class="text-xs text-on-surface-variant mb-3 line-clamp-2">${p.shortDesc}</p>
+      <div class="flex items-center gap-1 mb-3 text-sm">${stars(p.rating)}<span class="text-xs text-on-surface-variant ml-1">(${p.reviews})</span></div>
+      <div class="flex items-center justify-between mt-auto">
+        <div class="flex items-center gap-2">
+          <span class="font-notoSerif font-bold text-primary">$${p.price}</span>${sale}
+        </div>
+        <button onclick="addToCart(event, ${p.id})" class="w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center hover:bg-primary/80 transition-colors shadow-sm">
+          <span class="material-symbols-outlined text-[16px]">add</span>
+        </button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function cardList(p) {
+  const wishlisted = Wishlist.has(p.id);
+  const sale = p.originalPrice ? `<span class="line-through text-on-surface-variant/50 text-xs">$${p.originalPrice}</span>` : "";
+  const badge = p.badge ? `<span class="bg-primary text-white text-[9px] uppercase tracking-wider font-bold px-2 py-0.5 rounded-full">${p.badge}</span>` : "";
+  return `
+  <div class="bg-surface-container-low rounded-2xl overflow-hidden group cursor-pointer flex hover:shadow-xl transition-all duration-300">
+    <a href="product.html?id=${p.id}" class="w-36 h-36 flex-shrink-0 overflow-hidden">
+      <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"/>
+    </a>
+    <div class="p-5 flex flex-col flex-1">
+      <div class="flex items-start justify-between gap-4">
+        <div class="flex-1">
+          <div class="flex items-center gap-2 mb-1">${badge}<p class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold">${p.category}</p></div>
+          <a href="product.html?id=${p.id}" class="font-semibold text-lg text-on-surface hover:text-primary transition-colors">${p.name}</a>
+          <p class="text-sm text-on-surface-variant mt-1 line-clamp-1">${p.shortDesc}</p>
+          <div class="flex items-center gap-1 mt-2 text-sm">${stars(p.rating)}<span class="text-xs text-on-surface-variant ml-1">(${p.reviews})</span></div>
+        </div>
+        <div class="flex flex-col items-end gap-3 flex-shrink-0">
+          <div class="flex items-center gap-2"><span class="font-notoSerif font-bold text-primary text-lg">$${p.price}</span>${sale}</div>
+          <div class="flex gap-2">
+            <button onclick="toggleWish(event, ${p.id}, this)" class="w-9 h-9 border border-outline-variant rounded-full flex items-center justify-center hover:border-primary hover:text-primary transition-colors">
+              <span class="material-symbols-outlined text-[18px] ${wishlisted ? "filled text-primary" : "text-outline"}">favorite</span>
+            </button>
+            <button onclick="addToCart(event, ${p.id})" class="px-4 h-9 bg-primary text-white text-sm font-semibold rounded-full hover:bg-primary/80 transition-colors">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function addToCart(e, id) {
+  e.preventDefault(); e.stopPropagation();
+  Cart.add(id);
+  showToast(`Added to bag`);
+}
+
+function toggleWish(e, id, btn) {
+  e.preventDefault(); e.stopPropagation();
+  const added = Wishlist.toggle(id);
+  const icon = btn.querySelector(".material-symbols-outlined");
+  if (added) { icon.classList.add("filled","text-primary"); icon.classList.remove("text-outline"); }
+  else        { icon.classList.remove("filled","text-primary"); icon.classList.add("text-outline"); }
+  showToast(added ? "Saved to wishlist" : "Removed from wishlist");
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast"); t.textContent = msg;
+  t.classList.remove("opacity-0","translate-y-4"); t.classList.add("opacity-100","translate-y-0");
+  setTimeout(() => { t.classList.add("opacity-0","translate-y-4"); t.classList.remove("opacity-100","translate-y-0"); }, 2000);
+}
+
+function resetAll() {
+  currentCat = "All"; currentSort = "default"; priceRange = "all"; minRating = 0; activeBadges = []; searchQuery = "";
+  document.querySelectorAll(".cat-btn").forEach(b => b.classList.toggle("text-primary border-b-2 border-primary", b.dataset.cat === "All"));
+  document.querySelectorAll("[name=price]")[0].checked = true;
+  document.querySelectorAll("[name=rating]")[0].checked = true;
+  document.querySelectorAll(".badge-filter").forEach(c => c.checked = false);
+  document.getElementById("searchInput").value = "";
+  document.getElementById("sortSelect").value = "default";
+  renderProducts();
+}
+
+// ── Event Listeners ────────────────────────────────────────────────────────────
+document.querySelectorAll(".cat-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    currentCat = btn.dataset.cat;
+    document.getElementById("breadCat").textContent = currentCat === "All" ? "All Products" : currentCat;
+    document.getElementById("pageTitle").textContent = currentCat === "All" ? "Sacred Collection" : currentCat;
+    document.querySelectorAll(".cat-btn").forEach(b => {
+      b.classList.toggle("text-primary", b === btn);
+      b.classList.toggle("border-b-2", b === btn);
+      b.classList.toggle("border-primary", b === btn);
+      b.classList.toggle("text-on-surface/50", b !== btn);
+    });
+    renderProducts();
+  });
+});
+
+document.getElementById("sortSelect").addEventListener("change", e => { currentSort = e.target.value; renderProducts(); });
+document.querySelectorAll("[name=price]").forEach(r => r.addEventListener("change", e => { priceRange = e.target.value; renderProducts(); }));
+document.querySelectorAll("[name=rating]").forEach(r => r.addEventListener("change", e => { minRating = Number(e.target.value); renderProducts(); }));
+document.querySelectorAll(".badge-filter").forEach(c => c.addEventListener("change", () => {
+  activeBadges = [...document.querySelectorAll(".badge-filter:checked")].map(x => x.dataset.badge);
+  renderProducts();
+}));
+document.getElementById("clearFilters").addEventListener("click", resetAll);
+
+document.getElementById("searchToggle").addEventListener("click", () => {
+  const bar = document.getElementById("searchBar");
+  bar.classList.toggle("hidden");
+  if (!bar.classList.contains("hidden")) document.getElementById("searchInput").focus();
+});
+document.getElementById("searchInput").addEventListener("input", e => { searchQuery = e.target.value.toLowerCase(); renderProducts(); });
+
+document.getElementById("gridView").addEventListener("click", () => { isGridView = true; document.getElementById("gridView").className = "p-1.5 rounded bg-primary text-white"; document.getElementById("listView").className = "p-1.5 rounded text-on-surface-variant hover:text-primary"; renderProducts(); });
+document.getElementById("listView").addEventListener("click", () => { isGridView = false; document.getElementById("listView").className = "p-1.5 rounded bg-primary text-white"; document.getElementById("gridView").className = "p-1.5 rounded text-on-surface-variant hover:text-primary"; renderProducts(); });
+
+// read URL param
+const params = new URLSearchParams(location.search);
+if (params.get("cat")) {
+  const btn = [...document.querySelectorAll(".cat-btn")].find(b => b.dataset.cat === params.get("cat"));
+  if (btn) btn.click();
+}
+
+renderProducts();
+</script>
+</body>
+</html>

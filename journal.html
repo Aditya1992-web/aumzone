@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Journal — Aum Zone</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&family=Manrope:wght@300;400;500;600;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-surface-variant":"#534439","surface":"#faf9f6","primary-fixed":"#ffdcc5","surface-container-highest":"#e3e2e0","secondary":"#006b58","primary-container":"#ff9d50","outline-variant":"#d8c2b5","primary":"#944a00","tertiary-container":"#d6b139","on-surface":"#1a1c1a","tertiary":"#735c00","surface-container":"#efeeeb","outline":"#867468","surface-container-high":"#e9e8e5","on-secondary":"#ffffff","surface-dim":"#dbdad7","surface-container-lowest":"#ffffff","on-primary":"#ffffff","background":"#faf9f6","surface-container-low":"#f4f3f1","inverse-surface":"#2f312f","secondary-container":"#8cf6d8"},fontFamily:{notoSerif:["Noto Serif","serif"],manrope:["Manrope","sans-serif"]},borderRadius:{DEFAULT:"0.125rem",lg:"0.25rem",xl:"0.5rem",full:"0.75rem"}}}}
+</script>
+<style>
+.material-symbols-outlined{font-variation-settings:"FILL" 0,"wght" 300,"GRAD" 0,"opsz" 24}
+.grayscale-hover{filter:grayscale(100%);transition:filter .7s cubic-bezier(.4,0,.2,1)}
+.group:hover .grayscale-hover{filter:grayscale(0%)}
+</style>
+</head>
+<body class="bg-surface text-on-surface font-manrope">
+
+<!-- ── Nav ── -->
+<header class="fixed top-0 left-0 w-full z-50 bg-[#faf9f6]/80 backdrop-blur-xl shadow-[0_4px_30px_rgba(148,74,0,0.06)]">
+  <div class="max-w-screen-2xl mx-auto px-8 flex items-center justify-between py-4 mb-1">
+    <nav class="hidden md:flex gap-6">
+      <a class="text-[#1a1c1a]/70 hover:text-[#944a00] transition-colors text-sm" href="shop.html">Shop</a>
+      <a class="text-[#1a1c1a]/70 hover:text-[#944a00] transition-colors text-sm" href="shop.html?cat=Collections">Collections</a>
+    </nav>
+    <a href="index.html" class="flex flex-col items-center gap-1">
+      <img alt="Aum Zone" class="h-12 w-auto" src="assets/logo.svg"/>
+      <span class="text-[10px] uppercase tracking-[0.4em] text-primary font-notoSerif font-semibold">Aum Zone</span>
+    </a>
+    <div class="flex gap-4 items-center">
+      <a href="account.html" class="material-symbols-outlined text-primary hover:opacity-80">person</a>
+      <a href="wishlist.html" class="relative text-primary hover:opacity-80">
+        <span class="material-symbols-outlined">favorite</span>
+        <span class="wish-badge hidden absolute -top-1 -right-1 bg-primary text-white text-[9px] font-bold rounded-full w-4 h-4 flex items-center justify-center">0</span>
+      </a>
+      <a href="cart.html" data-cart-icon class="relative text-primary hover:opacity-80">
+        <span class="material-symbols-outlined">shopping_bag</span>
+        <span class="cart-badge hidden absolute -top-1 -right-1 bg-primary text-white text-[9px] font-bold rounded-full w-4 h-4 flex items-center justify-center">0</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="pt-24">
+  <!-- ── Hero ── -->
+  <section class="relative h-[60vh] flex items-end overflow-hidden mb-20">
+    <img class="absolute inset-0 w-full h-full object-cover brightness-60" src="https://images.unsplash.com/photo-1508672019048-805c876b67e2?w=1920&h=900&fit=crop&q=85" alt="Journal hero"/>
+    <div class="relative z-10 max-w-screen-2xl mx-auto px-8 pb-14 space-y-3">
+      <p class="text-white/70 text-xs uppercase tracking-[0.3em] font-manrope font-bold">Aum Zone</p>
+      <h1 class="text-white text-6xl font-notoSerif font-bold italic leading-tight">The Journal<br/>of Mindfulness</h1>
+      <p class="text-white/80 font-manrope max-w-lg">Explore sacred wisdom, healing practices, and the stories behind the artifacts we love.</p>
+    </div>
+  </section>
+
+  <div class="max-w-screen-2xl mx-auto px-8 pb-32">
+
+    <!-- Category pills -->
+    <div class="flex gap-3 flex-wrap mb-12">
+      <button data-cat="All" class="cat-pill bg-primary text-white text-xs font-bold uppercase tracking-widest px-5 py-2 rounded-full transition-all">All</button>
+      <button data-cat="Ritual" class="cat-pill bg-surface-container-low text-on-surface-variant text-xs font-bold uppercase tracking-widest px-5 py-2 rounded-full hover:bg-primary hover:text-white transition-all">Ritual</button>
+      <button data-cat="Healing" class="cat-pill bg-surface-container-low text-on-surface-variant text-xs font-bold uppercase tracking-widest px-5 py-2 rounded-full hover:bg-primary hover:text-white transition-all">Healing</button>
+      <button data-cat="Philosophy" class="cat-pill bg-surface-container-low text-on-surface-variant text-xs font-bold uppercase tracking-widest px-5 py-2 rounded-full hover:bg-primary hover:text-white transition-all">Philosophy</button>
+      <button data-cat="Vastu" class="cat-pill bg-surface-container-low text-on-surface-variant text-xs font-bold uppercase tracking-widest px-5 py-2 rounded-full hover:bg-primary hover:text-white transition-all">Vastu</button>
+      <button data-cat="Crystals" class="cat-pill bg-surface-container-low text-on-surface-variant text-xs font-bold uppercase tracking-widest px-5 py-2 rounded-full hover:bg-primary hover:text-white transition-all">Crystals</button>
+    </div>
+
+    <!-- Featured article (large) -->
+    <article id="featured" class="grid md:grid-cols-2 gap-10 mb-20 group cursor-pointer">
+      <div class="aspect-[16/10] overflow-hidden rounded-3xl">
+        <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 grayscale-hover" src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=500&fit=crop&q=80" alt="Morning Sadhana"/>
+      </div>
+      <div class="flex flex-col justify-center space-y-5">
+        <div class="flex items-center gap-3">
+          <span class="text-xs bg-primary/10 text-primary font-bold uppercase tracking-widest px-3 py-1 rounded-full">Featured · Ritual</span>
+          <span class="text-xs text-on-surface-variant">June 12, 2024 · 8 min read</span>
+        </div>
+        <h2 class="text-4xl font-notoSerif font-bold group-hover:text-primary transition-colors">The Art of Morning Sadhana: A Complete Guide</h2>
+        <p class="text-on-surface-variant leading-relaxed">A structured morning sadhana isn't just routine — it's a vibrational tuning of your entire being. Discover how Rudraksha, incense, and mantra can anchor your day in sacred intention and transform your life from the inside out.</p>
+        <div class="flex items-center gap-3 text-sm text-on-surface-variant">
+          <div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold text-xs">AZ</div>
+          <span>Aum Zone Editorial</span>
+        </div>
+        <a href="#" class="inline-flex items-center gap-2 text-primary font-bold text-sm hover:gap-3 transition-all">Read Article <span class="material-symbols-outlined text-sm">east</span></a>
+      </div>
+    </article>
+
+    <!-- Article grid -->
+    <div id="articleGrid" class="grid md:grid-cols-3 gap-10 mb-20"></div>
+
+    <!-- Pagination -->
+    <div class="flex justify-center gap-2">
+      <button class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center text-sm font-bold">1</button>
+      <button class="w-10 h-10 rounded-full bg-surface-container-low text-on-surface-variant flex items-center justify-center text-sm hover:bg-primary hover:text-white transition-all">2</button>
+      <button class="w-10 h-10 rounded-full bg-surface-container-low text-on-surface-variant flex items-center justify-center text-sm hover:bg-primary hover:text-white transition-all">3</button>
+      <button class="w-10 h-10 rounded-full bg-surface-container-low text-on-surface-variant flex items-center justify-center hover:bg-primary hover:text-white transition-all">
+        <span class="material-symbols-outlined text-sm">chevron_right</span>
+      </button>
+    </div>
+
+    <!-- Newsletter -->
+    <div class="mt-24 bg-surface-container-low rounded-[2rem] p-12 text-center">
+      <p class="text-primary text-xs uppercase tracking-widest font-bold mb-3">Sacred Wisdom, Delivered</p>
+      <h2 class="text-4xl font-notoSerif font-bold italic mb-4">Join the Inner Circle</h2>
+      <p class="text-on-surface-variant max-w-xl mx-auto mb-8 leading-relaxed">
+        Receive curated spiritual insights, new arrivals, and sacred ceremonies straight to your inbox. No noise — only signal.
+      </p>
+      <div class="flex max-w-md mx-auto border-2 border-outline-variant focus-within:border-primary transition-colors rounded-full overflow-hidden">
+        <input type="email" placeholder="Your sacred email…" class="flex-1 bg-transparent px-5 py-3.5 text-sm focus:outline-none font-manrope"/>
+        <button class="bg-primary text-white px-6 font-semibold text-sm hover:bg-primary/80 transition-colors">Subscribe</button>
+      </div>
+      <p class="text-xs text-on-surface-variant mt-3 opacity-60">Unsubscribe at any time · Zero spam · Pure wisdom</p>
+    </div>
+  </div>
+</main>
+
+<!-- ── Footer ── -->
+<footer class="bg-[#f4f3f1] border-t border-[#d8c2b5]/15 pt-16 pb-10 px-12">
+  <div class="max-w-screen-2xl mx-auto flex flex-col md:flex-row justify-between items-start gap-12 mb-12">
+    <div class="max-w-xs space-y-4">
+      <h2 class="font-notoSerif font-bold text-2xl">Aum Zone</h2>
+      <p class="font-manrope text-sm text-on-surface-variant/70 leading-relaxed italic">"Elevating the earthly experience through sacred artifacts and mindful wisdom."</p>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-10 flex-1 justify-items-end">
+      <div class="space-y-3"><h5 class="text-xs uppercase tracking-widest font-bold opacity-60">Sanctuary</h5>
+        <ul class="space-y-2 text-sm"><li><a class="hover:text-primary transition-colors" href="#">Sacred Sourcing</a></li><li><a class="hover:text-primary transition-colors" href="#">Our Story</a></li><li><a class="hover:text-primary transition-colors" href="journal.html">The Journal</a></li></ul></div>
+      <div class="space-y-3"><h5 class="text-xs uppercase tracking-widest font-bold opacity-60">Shop</h5>
+        <ul class="space-y-2 text-sm"><li><a class="hover:text-primary transition-colors" href="shop.html">All Products</a></li><li><a class="hover:text-primary transition-colors" href="shop.html?cat=Rudraksha">Rudraksha</a></li><li><a class="hover:text-primary transition-colors" href="shop.html?cat=Crystals">Crystals</a></li></ul></div>
+      <div class="space-y-3"><h5 class="text-xs uppercase tracking-widest font-bold opacity-60">Support</h5>
+        <ul class="space-y-2 text-sm"><li><a class="hover:text-primary transition-colors" href="#">Privacy</a></li><li><a class="hover:text-primary transition-colors" href="#">Shipping</a></li><li><a class="hover:text-primary transition-colors" href="#">Contact</a></li></ul></div>
+    </div>
+  </div>
+  <p class="text-center font-manrope text-xs uppercase tracking-widest opacity-50">© 2024 Aum Zone. Handcrafted for the Soul.</p>
+</footer>
+
+<script src="assets/store.js"></script>
+<script>
+const ARTICLES = [
+  {
+    cat:"Crystals", title:"Crystals for the Modern Home: A Vastu Guide",
+    excerpt:"Placing the right elements in your living space to invite harmony, prosperity, and protection through the ancient science of Vastu Shastra.",
+    img:"https://images.unsplash.com/photo-1518611012118-696072aa579a?w=800&h=500&fit=crop&q=80",
+    date:"June 5, 2024", read:"6 min"
+  },
+  {
+    cat:"Philosophy", title:"Understanding Mukhi Significance in Rudraksha",
+    excerpt:"A deep dive into the spiritual anatomy of Rudraksha beads, their cosmic planetary connections, and how to choose the right bead for your journey.",
+    img:"https://images.unsplash.com/photo-1528715471579-d1bcf0ba5e83?w=800&h=500&fit=crop&q=80",
+    date:"May 28, 2024", read:"10 min"
+  },
+  {
+    cat:"Healing", title:"The Seven Chakras and Their Crystal Allies",
+    excerpt:"From the fiery root to the luminous crown, discover which crystals resonate with each chakra and how to use them in a daily healing practice.",
+    img:"https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=500&fit=crop&q=80",
+    date:"May 15, 2024", read:"7 min"
+  },
+  {
+    cat:"Ritual", title:"Setting Up Your First Home Altar: A Sacred Guide",
+    excerpt:"An altar is a physical anchor for your spiritual practice. Learn the principles of Vastu-aligned altar placement and the essential items to include.",
+    img:"https://images.unsplash.com/photo-1518611012118-696072aa579a?w=800&h=500&fit=crop&q=80",
+    date:"May 2, 2024", read:"5 min"
+  },
+  {
+    cat:"Vastu", title:"Golden Pyrite: The Wealth Magnet of the Mineral World",
+    excerpt:"Discover why Pyrite ('Fool's Gold') has been revered across cultures as a powerful attractor of abundance, confidence, and willpower.",
+    img:"https://images.unsplash.com/photo-1528715471579-d1bcf0ba5e83?w=800&h=500&fit=crop&q=80",
+    date:"April 20, 2024", read:"4 min"
+  },
+  {
+    cat:"Philosophy", title:"The Science Behind Orgonite: Fact, Fiction & Faith",
+    excerpt:"Wilhelm Reich's concept of 'orgone energy' meets modern crystal healing. An honest, open-minded exploration of what orgonite is and why it resonates with so many seekers.",
+    img:"https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=500&fit=crop&q=80",
+    date:"April 8, 2024", read:"9 min"
+  },
+];
+
+let activeFilter = "All";
+
+function renderArticles() {
+  const filtered = activeFilter === "All" ? ARTICLES : ARTICLES.filter(a => a.cat === activeFilter);
+  document.getElementById("articleGrid").innerHTML = filtered.map(a => `
+  <article class="space-y-5 group cursor-pointer">
+    <div class="aspect-[16/10] overflow-hidden rounded-3xl">
+      <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 grayscale-hover" src="${a.img}" alt="${a.title}"/>
+    </div>
+    <div class="space-y-3">
+      <div class="flex items-center gap-3">
+        <span class="text-xs text-primary font-bold uppercase tracking-widest">${a.cat}</span>
+        <span class="text-xs text-on-surface-variant opacity-60">· ${a.date} · ${a.read} read</span>
+      </div>
+      <h3 class="text-xl font-notoSerif group-hover:text-primary transition-colors leading-snug">${a.title}</h3>
+      <p class="text-on-surface-variant/80 text-sm line-clamp-3 leading-relaxed">${a.excerpt}</p>
+      <a href="#" class="inline-flex items-center gap-1 text-primary text-sm font-bold hover:gap-2 transition-all">Read more <span class="material-symbols-outlined text-sm">east</span></a>
+    </div>
+  </article>`).join("");
+}
+
+document.querySelectorAll(".cat-pill").forEach(btn => {
+  btn.addEventListener("click", () => {
+    activeFilter = btn.dataset.cat;
+    document.querySelectorAll(".cat-pill").forEach(b => {
+      b.classList.toggle("bg-primary", b === btn);
+      b.classList.toggle("text-white", b === btn);
+      b.classList.toggle("bg-surface-container-low", b !== btn);
+      b.classList.toggle("text-on-surface-variant", b !== btn);
+    });
+    renderArticles();
+  });
+});
+
+renderArticles();
+</script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Your Bag — Aum Zone</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&family=Manrope:wght@300;400;500;600;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-surface-variant":"#534439","surface":"#faf9f6","primary-fixed":"#ffdcc5","surface-container-highest":"#e3e2e0","secondary":"#006b58","primary-container":"#ff9d50","outline-variant":"#d8c2b5","primary":"#944a00","tertiary-container":"#d6b139","on-surface":"#1a1c1a","tertiary":"#735c00","surface-container":"#efeeeb","outline":"#867468","surface-container-high":"#e9e8e5","on-secondary":"#ffffff","surface-dim":"#dbdad7","surface-container-lowest":"#ffffff","on-primary":"#ffffff","background":"#faf9f6","surface-container-low":"#f4f3f1","inverse-surface":"#2f312f"},fontFamily:{notoSerif:["Noto Serif","serif"],manrope:["Manrope","sans-serif"]}}}}
+</script>
+<style>.material-symbols-outlined{font-variation-settings:"FILL" 0,"wght" 300,"GRAD" 0,"opsz" 24}</style>
+</head>
+<body class="bg-surface text-on-surface font-manrope">
+
+<!-- Nav -->
+<header class="fixed top-0 left-0 w-full z-50 bg-[#faf9f6]/90 backdrop-blur-xl shadow-[0_4px_20px_rgba(148,74,0,0.05)]">
+  <div class="max-w-screen-2xl mx-auto px-8 flex items-center justify-between py-4">
+    <a href="shop.html" class="flex items-center gap-2 text-sm text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">arrow_back</span> Continue Shopping
+    </a>
+    <a href="index.html" class="flex flex-col items-center gap-1">
+      <img alt="Aum Zone" class="h-10 w-auto" src="assets/logo.svg"/>
+      <span class="text-[10px] uppercase tracking-[0.4em] text-primary font-notoSerif font-semibold">Aum Zone</span>
+    </a>
+    <a href="account.html" class="material-symbols-outlined text-primary hover:opacity-80 text-xl">person</a>
+  </div>
+</header>
+
+<main class="pt-28 pb-24 max-w-screen-2xl mx-auto px-8">
+  <h1 class="text-4xl font-notoSerif font-bold italic mb-2">Your Sacred Bag</h1>
+  <p id="itemCount" class="text-sm text-on-surface-variant mb-10">0 items</p>
+
+  <!-- Empty state -->
+  <div id="emptyCart" class="hidden text-center py-32">
+    <span class="material-symbols-outlined text-7xl text-outline-variant mb-6 block">shopping_bag</span>
+    <h2 class="text-2xl font-notoSerif text-on-surface-variant mb-4">Your bag is empty</h2>
+    <p class="text-sm text-on-surface-variant mb-8">Fill it with sacred artifacts and healing crystals.</p>
+    <a href="shop.html" class="inline-flex items-center gap-2 bg-primary text-white px-8 py-4 rounded-full font-semibold hover:bg-primary/80 transition-colors">
+      <span class="material-symbols-outlined text-sm">explore</span> Explore Collections
+    </a>
+  </div>
+
+  <!-- Cart content -->
+  <div id="cartContent" class="grid lg:grid-cols-3 gap-12">
+    <!-- Items -->
+    <div class="lg:col-span-2 space-y-4" id="cartItems"></div>
+
+    <!-- Order Summary -->
+    <div class="lg:col-span-1">
+      <div class="bg-surface-container-low rounded-[2rem] p-8 sticky top-28 space-y-6">
+        <h2 class="text-xl font-notoSerif font-semibold">Order Summary</h2>
+
+        <!-- Promo code -->
+        <div class="flex border border-outline-variant rounded-full overflow-hidden">
+          <input id="promoInput" type="text" placeholder="Enter promo code" class="flex-1 bg-transparent px-4 py-2.5 text-sm focus:outline-none"/>
+          <button id="applyPromo" class="bg-primary text-white px-5 text-sm font-semibold hover:bg-primary/80 transition-colors">Apply</button>
+        </div>
+        <p id="promoMsg" class="text-xs hidden"></p>
+
+        <!-- Totals -->
+        <div class="space-y-3 text-sm">
+          <div class="flex justify-between"><span class="text-on-surface-variant">Subtotal</span><span id="subtotal" class="font-semibold">$0.00</span></div>
+          <div class="flex justify-between"><span class="text-on-surface-variant">Shipping</span><span id="shipping" class="font-semibold text-secondary">Free</span></div>
+          <div class="flex justify-between" id="discountRow" style="display:none"><span class="text-on-surface-variant">Discount</span><span id="discount" class="font-semibold text-secondary">−$0</span></div>
+          <div class="flex justify-between"><span class="text-on-surface-variant">GST (18%)</span><span id="tax" class="font-semibold">$0.00</span></div>
+          <div class="border-t border-outline-variant/30 pt-3 flex justify-between">
+            <span class="font-bold text-base">Total</span>
+            <span id="total" class="font-notoSerif font-bold text-xl text-primary">$0.00</span>
+          </div>
+        </div>
+
+        <a href="checkout.html" id="checkoutBtn" class="block w-full bg-primary text-white text-center py-4 rounded-full font-semibold hover:bg-primary/80 transition-colors">
+          Proceed to Checkout →
+        </a>
+        <div class="flex items-center gap-2 justify-center text-xs text-on-surface-variant">
+          <span class="material-symbols-outlined text-sm">lock</span> Secure checkout · 256-bit SSL
+        </div>
+
+        <!-- Payment icons -->
+        <div class="flex items-center justify-center gap-3 opacity-50 text-xs pt-2">
+          <span>Visa</span><span>•</span><span>Mastercard</span><span>•</span><span>UPI</span><span>•</span><span>COD</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- Footer slim -->
+<footer class="bg-[#f4f3f1] border-t border-[#d8c2b5]/15 py-8 px-12">
+  <p class="text-center font-manrope text-xs uppercase tracking-widest opacity-50">© 2024 Aum Zone. Handcrafted for the Soul.</p>
+</footer>
+
+<script src="assets/store.js"></script>
+<script>
+let discountPct = 0;
+const PROMOS = { "AUM20": 20, "SACRED10": 10, "HEALER15": 15 };
+
+function render() {
+  const items = Cart.get();
+  const isEmpty = items.length === 0;
+  document.getElementById("emptyCart").classList.toggle("hidden", !isEmpty);
+  document.getElementById("cartContent").classList.toggle("hidden", isEmpty);
+
+  document.getElementById("itemCount").textContent = `${items.reduce((s,x)=>s+x.qty,0)} item${items.length !== 1 ? "s" : ""}`;
+
+  const container = document.getElementById("cartItems");
+  container.innerHTML = items.map(item => {
+    const p = getProduct(item.id);
+    if (!p) return "";
+    const lineTotal = (p.price * item.qty).toFixed(2);
+    return `
+    <div class="flex gap-5 bg-surface-container-low rounded-2xl p-5 items-start" data-id="${p.id}">
+      <a href="product.html?id=${p.id}" class="w-24 h-24 rounded-xl overflow-hidden flex-shrink-0 bg-surface-container">
+        <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+      </a>
+      <div class="flex-1 min-w-0">
+        <p class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold mb-1">${p.category}</p>
+        <a href="product.html?id=${p.id}" class="font-semibold hover:text-primary transition-colors leading-snug line-clamp-2">${p.name}</a>
+        <p class="text-xs text-on-surface-variant mt-1 line-clamp-1">${p.shortDesc}</p>
+        <div class="flex items-center gap-6 mt-4">
+          <!-- qty stepper -->
+          <div class="flex items-center border border-outline-variant rounded-full text-sm overflow-hidden">
+            <button class="qty-btn px-3 py-1.5 hover:bg-surface-container" data-op="minus" data-id="${p.id}">−</button>
+            <span class="px-3 font-semibold">${item.qty}</span>
+            <button class="qty-btn px-3 py-1.5 hover:bg-surface-container" data-op="plus" data-id="${p.id}">+</button>
+          </div>
+          <span class="font-notoSerif text-primary font-bold">$${lineTotal}</span>
+        </div>
+      </div>
+      <div class="flex flex-col items-end gap-3">
+        <button class="remove-btn text-outline hover:text-primary transition-colors" data-id="${p.id}">
+          <span class="material-symbols-outlined text-sm">close</span>
+        </button>
+        <button class="move-wish text-xs text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1" data-id="${p.id}">
+          <span class="material-symbols-outlined text-sm">favorite</span> Save
+        </button>
+      </div>
+    </div>`;
+  }).join("");
+
+  // event delegation
+  container.querySelectorAll(".qty-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const id = Number(btn.dataset.id);
+      const item = Cart.get().find(x => x.id === id);
+      if (btn.dataset.op === "plus") Cart.update(id, item.qty + 1);
+      else Cart.update(id, item.qty - 1);
+      render();
+    });
+  });
+  container.querySelectorAll(".remove-btn").forEach(btn => {
+    btn.addEventListener("click", () => { Cart.remove(Number(btn.dataset.id)); render(); });
+  });
+  container.querySelectorAll(".move-wish").forEach(btn => {
+    btn.addEventListener("click", () => {
+      Wishlist.toggle(Number(btn.dataset.id));
+      Cart.remove(Number(btn.dataset.id));
+      render();
+    });
+  });
+
+  updateTotals();
+}
+
+function updateTotals() {
+  const sub = Cart.total();
+  const disc = (sub * discountPct / 100);
+  const taxable = sub - disc;
+  const tax = taxable * 0.18;
+  const total = taxable + tax;
+
+  document.getElementById("subtotal").textContent = `$${sub.toFixed(2)}`;
+  document.getElementById("tax").textContent = `$${tax.toFixed(2)}`;
+  document.getElementById("total").textContent = `$${total.toFixed(2)}`;
+
+  const dRow = document.getElementById("discountRow");
+  if (disc > 0) { dRow.style.display = "flex"; document.getElementById("discount").textContent = `−$${disc.toFixed(2)}`; }
+  else dRow.style.display = "none";
+
+  document.getElementById("shipping").textContent = sub > 0 ? "Free" : "—";
+}
+
+document.getElementById("applyPromo").addEventListener("click", () => {
+  const code = document.getElementById("promoInput").value.trim().toUpperCase();
+  const msg = document.getElementById("promoMsg");
+  msg.classList.remove("hidden","text-secondary","text-error");
+  if (PROMOS[code]) {
+    discountPct = PROMOS[code];
+    msg.textContent = `🎉 ${discountPct}% discount applied!`;
+    msg.classList.add("text-secondary");
+  } else {
+    discountPct = 0;
+    msg.textContent = "Invalid promo code.";
+    msg.classList.add("text-[#ba1a1a]");
+  }
+  msg.classList.remove("hidden");
+  updateTotals();
+});
+
+render();
+</script>
+</body>
+</html>

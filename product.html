@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Product — Aum Zone</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&family=Manrope:wght@300;400;500;600;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-surface-variant":"#534439","surface":"#faf9f6","primary-fixed":"#ffdcc5","surface-container-highest":"#e3e2e0","secondary":"#006b58","primary-container":"#ff9d50","outline-variant":"#d8c2b5","primary":"#944a00","tertiary-container":"#d6b139","on-surface":"#1a1c1a","tertiary":"#735c00","surface-container":"#efeeeb","outline":"#867468","surface-container-high":"#e9e8e5","on-secondary":"#ffffff","surface-dim":"#dbdad7","error-container":"#ffdad6","inverse-primary":"#ffb783","tertiary-fixed":"#ffe088","surface-container-lowest":"#ffffff","on-primary":"#ffffff","background":"#faf9f6","primary-fixed-dim":"#ffb783","surface-container-low":"#f4f3f1","inverse-surface":"#2f312f","secondary-container":"#8cf6d8","on-primary-container":"#703700"},fontFamily:{notoSerif:["Noto Serif","serif"],manrope:["Manrope","sans-serif"]},borderRadius:{DEFAULT:"0.125rem",lg:"0.25rem",xl:"0.5rem",full:"0.75rem"}}}}
+</script>
+<style>
+.material-symbols-outlined{font-variation-settings:"FILL" 0,"wght" 300,"GRAD" 0,"opsz" 24}
+.filled{font-variation-settings:"FILL" 1,"wght" 400,"GRAD" 0,"opsz" 24}
+.tab-active{border-bottom:2px solid #944a00;color:#944a00}
+</style>
+</head>
+<body class="bg-surface text-on-surface font-manrope">
+
+<!-- ── Nav ── -->
+<header class="fixed top-0 left-0 w-full z-50 bg-[#faf9f6]/80 backdrop-blur-xl shadow-[0_4px_30px_rgba(148,74,0,0.06)]">
+  <div class="max-w-screen-2xl mx-auto px-8 flex items-center justify-between py-4">
+    <nav class="hidden md:flex gap-6">
+      <a class="text-[#1a1c1a]/70 hover:text-[#944a00] transition-colors text-sm" href="shop.html">Shop</a>
+      <a class="text-[#1a1c1a]/70 hover:text-[#944a00] transition-colors text-sm" href="shop.html?cat=Collections">Collections</a>
+    </nav>
+    <a href="index.html" class="flex flex-col items-center gap-1">
+      <img alt="Aum Zone" class="h-12 w-auto" src="assets/logo.svg"/>
+      <span class="text-[10px] uppercase tracking-[0.4em] text-primary font-notoSerif font-semibold">Aum Zone</span>
+    </a>
+    <div class="flex gap-4 items-center">
+      <a href="account.html" class="material-symbols-outlined text-primary hover:opacity-80">person</a>
+      <a href="wishlist.html" class="relative text-primary hover:opacity-80">
+        <span class="material-symbols-outlined">favorite</span>
+        <span class="wish-badge hidden absolute -top-1 -right-1 bg-primary text-white text-[9px] font-bold rounded-full w-4 h-4 flex items-center justify-center">0</span>
+      </a>
+      <a href="cart.html" data-cart-icon class="relative text-primary hover:opacity-80">
+        <span class="material-symbols-outlined">shopping_bag</span>
+        <span class="cart-badge hidden absolute -top-1 -right-1 bg-primary text-white text-[9px] font-bold rounded-full w-4 h-4 flex items-center justify-center">0</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="pt-28 pb-24 max-w-screen-2xl mx-auto px-8">
+  <!-- breadcrumb -->
+  <div id="breadcrumb" class="flex items-center gap-2 text-xs text-on-surface-variant mb-8">
+    <a href="index.html" class="hover:text-primary">Home</a>
+    <span class="material-symbols-outlined text-sm">chevron_right</span>
+    <a href="shop.html" class="hover:text-primary">Shop</a>
+    <span class="material-symbols-outlined text-sm">chevron_right</span>
+    <span id="breadName" class="text-primary font-semibold">Product</span>
+  </div>
+
+  <!-- ── Product Hero ── -->
+  <div class="grid lg:grid-cols-2 gap-16 mb-24" id="productHero">
+    <!-- Gallery -->
+    <div class="space-y-4">
+      <div class="aspect-square rounded-[2rem] overflow-hidden bg-surface-container-low">
+        <img id="mainImg" class="w-full h-full object-cover transition-opacity duration-300" src="" alt=""/>
+      </div>
+      <div id="thumbs" class="flex gap-3"></div>
+    </div>
+
+    <!-- Details -->
+    <div class="lg:pt-4 space-y-6">
+      <div>
+        <p id="pCategory" class="text-xs uppercase tracking-widest text-on-surface-variant font-bold mb-2"></p>
+        <h1 id="pName" class="text-4xl font-notoSerif font-bold leading-snug mb-3"></h1>
+        <div id="pRating" class="flex items-center gap-2 mb-1"></div>
+        <div id="pBadge"></div>
+      </div>
+      <!-- Price -->
+      <div class="flex items-baseline gap-3">
+        <span id="pPrice" class="text-3xl font-notoSerif font-bold text-primary"></span>
+        <span id="pOriginal" class="text-lg line-through text-on-surface-variant/50"></span>
+        <span id="pSale" class="hidden text-sm bg-tertiary-container text-on-surface font-bold px-2 py-0.5 rounded-full"></span>
+      </div>
+      <!-- Short desc -->
+      <p id="pShortDesc" class="text-on-surface-variant leading-relaxed"></p>
+
+      <!-- Quantity + CTA -->
+      <div class="flex items-center gap-4 pt-2">
+        <div class="flex items-center border border-outline-variant rounded-full overflow-hidden">
+          <button id="qtyMinus" class="px-4 py-3 hover:bg-surface-container transition-colors text-lg font-light">−</button>
+          <span id="qtyVal" class="px-4 font-semibold">1</span>
+          <button id="qtyPlus" class="px-4 py-3 hover:bg-surface-container transition-colors text-lg font-light">+</button>
+        </div>
+        <button id="addCartBtn" class="flex-1 bg-primary text-white py-4 rounded-full font-semibold hover:bg-primary/80 transition-colors flex items-center justify-center gap-2">
+          <span class="material-symbols-outlined text-sm">shopping_bag</span> Add to Bag
+        </button>
+        <button id="wishBtn" class="w-12 h-12 border-2 border-outline-variant rounded-full flex items-center justify-center hover:border-primary transition-colors">
+          <span class="material-symbols-outlined text-primary">favorite</span>
+        </button>
+      </div>
+      <button id="buyNowBtn" class="w-full py-4 rounded-full border-2 border-primary text-primary font-semibold hover:bg-primary hover:text-white transition-all">
+        Buy Now
+      </button>
+
+      <!-- Trust badges -->
+      <div class="grid grid-cols-3 gap-3 pt-2 border-t border-outline-variant/20">
+        <div class="text-center space-y-1">
+          <span class="material-symbols-outlined text-primary text-2xl">verified</span>
+          <p class="text-xs text-on-surface-variant font-semibold">Authentic</p>
+        </div>
+        <div class="text-center space-y-1">
+          <span class="material-symbols-outlined text-primary text-2xl">local_shipping</span>
+          <p class="text-xs text-on-surface-variant font-semibold">Free Shipping</p>
+        </div>
+        <div class="text-center space-y-1">
+          <span class="material-symbols-outlined text-primary text-2xl">autorenew</span>
+          <p class="text-xs text-on-surface-variant font-semibold">Easy Returns</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Tabs ── -->
+  <div class="border-b border-outline-variant/30 mb-10">
+    <div class="flex gap-8">
+      <button class="tab-btn tab-active py-3 text-sm font-bold uppercase tracking-widest" data-tab="desc">Description</button>
+      <button class="tab-btn py-3 text-sm font-bold uppercase tracking-widest text-on-surface-variant hover:text-primary" data-tab="specs">Specifications</button>
+      <button class="tab-btn py-3 text-sm font-bold uppercase tracking-widest text-on-surface-variant hover:text-primary" data-tab="reviews">Reviews</button>
+    </div>
+  </div>
+  <div id="tabDesc" class="prose max-w-3xl text-on-surface-variant leading-relaxed font-notoSerif text-lg">
+    <p id="pDesc"></p>
+  </div>
+  <div id="tabSpecs" class="hidden max-w-xl">
+    <table id="specsTable" class="w-full text-sm"></table>
+  </div>
+  <div id="tabReviews" class="hidden max-w-2xl space-y-6">
+    <!-- static sample reviews -->
+    <div class="flex items-start gap-4 p-5 bg-surface-container-low rounded-2xl">
+      <div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold flex-shrink-0">P</div>
+      <div>
+        <div class="flex items-center gap-2 mb-1"><span class="font-semibold text-sm">Priya S.</span><span class="text-yellow-500 text-xs">★★★★★</span></div>
+        <p class="text-sm text-on-surface-variant">"Absolutely divine quality. The energy is palpable the moment you hold it. Will be ordering again!"</p>
+      </div>
+    </div>
+    <div class="flex items-start gap-4 p-5 bg-surface-container-low rounded-2xl">
+      <div class="w-10 h-10 rounded-full bg-secondary/20 flex items-center justify-center text-secondary font-bold flex-shrink-0">A</div>
+      <div>
+        <div class="flex items-center gap-2 mb-1"><span class="font-semibold text-sm">Arjun M.</span><span class="text-yellow-500 text-xs">★★★★★</span></div>
+        <p class="text-sm text-on-surface-variant">"Packaging is beautiful and very protective. The product is exactly as described. Fast delivery too!"</p>
+      </div>
+    </div>
+    <div class="flex items-start gap-4 p-5 bg-surface-container-low rounded-2xl">
+      <div class="w-10 h-10 rounded-full bg-tertiary/20 flex items-center justify-center text-tertiary font-bold flex-shrink-0">S</div>
+      <div>
+        <div class="flex items-center gap-2 mb-1"><span class="font-semibold text-sm">Sara K.</span><span class="text-yellow-500 text-xs">★★★★☆</span></div>
+        <p class="text-sm text-on-surface-variant">"Beautiful piece. Slightly smaller than I imagined but the quality is premium. Very happy with my purchase."</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Related Products ── -->
+  <div class="mt-24">
+    <div class="flex justify-between items-end mb-10">
+      <h2 class="text-3xl font-notoSerif italic font-semibold">You May Also Like</h2>
+      <a href="shop.html" class="text-primary text-sm font-bold flex items-center gap-1 hover:gap-2 transition-all">View All <span class="material-symbols-outlined text-sm">east</span></a>
+    </div>
+    <div id="relatedGrid" class="grid grid-cols-2 md:grid-cols-4 gap-6"></div>
+  </div>
+</main>
+
+<!-- Toast -->
+<div id="toast" class="fixed bottom-8 left-1/2 -translate-x-1/2 z-50 bg-on-surface text-surface text-sm font-medium px-6 py-3 rounded-full shadow-2xl opacity-0 translate-y-4 transition-all duration-300 pointer-events-none">Added to cart</div>
+
+<!-- ── Footer ── -->
+<footer class="bg-[#f4f3f1] border-t border-[#d8c2b5]/15 pt-16 pb-10 px-12">
+  <div class="max-w-screen-2xl mx-auto text-center">
+    <p class="font-manrope text-xs uppercase tracking-widest opacity-50">© 2024 Aum Zone. Handcrafted for the Soul.</p>
+  </div>
+</footer>
+
+<script src="assets/store.js"></script>
+<script>
+let qty = 1;
+const id = Number(new URLSearchParams(location.search).get("id") || 1);
+const p  = getProduct(id);
+
+if (!p) { document.getElementById("productHero").innerHTML = "<p class='text-center py-24 text-on-surface-variant'>Product not found.</p>"; }
+else {
+  // fill data
+  document.title = `${p.name} — Aum Zone`;
+  document.getElementById("breadName").textContent = p.name;
+  document.getElementById("mainImg").src = p.img;
+  document.getElementById("mainImg").alt = p.name;
+  document.getElementById("pCategory").textContent = `${p.category} / ${p.subcategory}`;
+  document.getElementById("pName").textContent = p.name;
+  document.getElementById("pShortDesc").textContent = p.shortDesc;
+  document.getElementById("pPrice").textContent = `$${p.price}`;
+  document.getElementById("pDesc").textContent = p.desc;
+
+  if (p.originalPrice) {
+    document.getElementById("pOriginal").textContent = `$${p.originalPrice}`;
+    const pct = Math.round((1 - p.price / p.originalPrice) * 100);
+    const sale = document.getElementById("pSale");
+    sale.textContent = `${pct}% OFF`; sale.classList.remove("hidden");
+  }
+
+  // rating
+  const ratingEl = document.getElementById("pRating");
+  const starsHtml = Array.from({length:5}, (_,i) => `<span class="${i < Math.floor(p.rating) ? "text-yellow-500" : "text-outline-variant"}">★</span>`).join("");
+  ratingEl.innerHTML = `${starsHtml}<span class="text-sm text-on-surface-variant ml-1">${p.rating} (${p.reviews} reviews)</span>`;
+
+  if (p.badge) {
+    document.getElementById("pBadge").innerHTML = `<span class="inline-block bg-primary/10 text-primary text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full">${p.badge}</span>`;
+  }
+
+  // thumbnails
+  const thumbs = document.getElementById("thumbs");
+  p.images.forEach((src, i) => {
+    const btn = document.createElement("button");
+    btn.className = `w-20 h-20 rounded-xl overflow-hidden border-2 transition-all ${i === 0 ? "border-primary" : "border-transparent hover:border-outline-variant"}`;
+    btn.innerHTML = `<img src="${src}" class="w-full h-full object-cover"/>`;
+    btn.addEventListener("click", () => {
+      document.getElementById("mainImg").src = src;
+      thumbs.querySelectorAll("button").forEach(b => b.className = b.className.replace("border-primary","border-transparent hover:border-outline-variant"));
+      btn.className = btn.className.replace("border-transparent hover:border-outline-variant","border-primary");
+    });
+    thumbs.appendChild(btn);
+  });
+
+  // specs
+  const table = document.getElementById("specsTable");
+  table.innerHTML = Object.entries(p.specs).map(([k,v]) =>
+    `<tr class="border-b border-outline-variant/20"><td class="py-3 pr-8 text-on-surface-variant font-semibold w-40">${k}</td><td class="py-3 text-on-surface">${v}</td></tr>`
+  ).join("");
+
+  // qty
+  document.getElementById("qtyMinus").addEventListener("click", () => { if (qty > 1) { qty--; document.getElementById("qtyVal").textContent = qty; }});
+  document.getElementById("qtyPlus").addEventListener("click", () => { qty++; document.getElementById("qtyVal").textContent = qty; });
+
+  // add to cart
+  document.getElementById("addCartBtn").addEventListener("click", () => {
+    Cart.add(p.id, qty);
+    showToast(`${p.name} added to bag`);
+  });
+
+  // buy now
+  document.getElementById("buyNowBtn").addEventListener("click", () => {
+    Cart.add(p.id, qty);
+    location.href = "checkout.html";
+  });
+
+  // wishlist
+  const wishBtn = document.getElementById("wishBtn");
+  const wishIcon = wishBtn.querySelector(".material-symbols-outlined");
+  if (Wishlist.has(p.id)) { wishIcon.classList.add("filled"); }
+  wishBtn.addEventListener("click", () => {
+    const added = Wishlist.toggle(p.id);
+    wishIcon.classList.toggle("filled", added);
+    showToast(added ? "Saved to wishlist" : "Removed from wishlist");
+  });
+
+  // related
+  const related = PRODUCTS.filter(x => x.id !== p.id && (x.category === p.category || x.tags.some(t => p.tags.includes(t)))).slice(0,4);
+  document.getElementById("relatedGrid").innerHTML = related.map(r => `
+  <a href="product.html?id=${r.id}" class="bg-surface-container-low rounded-[1.5rem] overflow-hidden group flex flex-col hover:shadow-xl transition-all duration-500">
+    <div class="aspect-square overflow-hidden"><img src="${r.img}" alt="${r.name}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"/></div>
+    <div class="p-4">
+      <p class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold mb-1">${r.category}</p>
+      <p class="font-semibold text-sm leading-snug mb-2 group-hover:text-primary transition-colors">${r.name}</p>
+      <p class="font-notoSerif text-primary font-bold">$${r.price}</p>
+    </div>
+  </a>`).join("");
+}
+
+// tabs
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => { b.classList.remove("tab-active"); b.classList.add("text-on-surface-variant"); });
+    btn.classList.add("tab-active"); btn.classList.remove("text-on-surface-variant");
+    ["desc","specs","reviews"].forEach(t => document.getElementById("tab"+t.charAt(0).toUpperCase()+t.slice(1))?.classList.toggle("hidden", t !== btn.dataset.tab));
+  });
+});
+
+function showToast(msg) {
+  const t = document.getElementById("toast"); t.textContent = msg;
+  t.classList.remove("opacity-0","translate-y-4"); t.classList.add("opacity-100","translate-y-0");
+  setTimeout(() => { t.classList.add("opacity-0","translate-y-4"); t.classList.remove("opacity-100","translate-y-0"); }, 2000);
+}
+</script>
+</body>
+</html>
